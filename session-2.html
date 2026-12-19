@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 2: Context-Dependent Text Generation - LLM Probability Curriculum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="s2">
+  <div class="mat-bar">
+    <a class="btn btn-back" href="index.html">&#9776; All Sessions</a>
+    <div class="tabs" role="tablist" aria-label="Session materials">
+      <button type="button" role="tab" data-sec="plan" aria-selected="false">Lesson Plan</button>
+      <button type="button" role="tab" data-sec="pre" aria-selected="false">Pre-Assessment</button>
+      <button type="button" role="tab" data-sec="worksheet" aria-selected="false">Student Worksheet</button>
+      <button type="button" role="tab" data-sec="post" aria-selected="false">Post-Assessment</button>
+      <button type="button" role="tab" data-sec="rubric" aria-selected="false">Rubric</button>
+      <a class="slides-link" href="slides/session-2-slides.pdf" target="_blank" rel="noopener">Slides (PDF) &#8599;</a>
+    </div>
+    <a class="btn btn-go" href="session-3.html">Session 3 &#8594;</a>
+  </div>
+
+  <main class="sheet">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">Session 2</span>
+        <h1>Context-Dependent Text Generation</h1>
+        <p class="sub" id="sec-title">Lesson Plan</p>
+      </div>
+      <button type="button" class="btn btn-print" onclick="window.print()">&#128424;&#65039; Print this page</button>
+    </div>
+
+    <section class="section" id="sec-plan" data-title="Lesson Plan">
+<h2>Lesson overview</h2>
+<table class="lesson-ov">
+<tbody>
+<tr><td><strong>Lesson Title</strong></td><td>Session 2 – Context-Dependent Text Generation: From Spinners to Chatbot Responses</td></tr>
+<tr><td><strong>Grade</strong></td><td>7th grade and up</td></tr>
+<tr><td><strong>Subject</strong></td><td>How chatbots (large language models) generate text</td></tr>
+<tr><td><strong>Duration</strong></td><td>90 minutes, including a 5-minute Pre-Assessment and a 5-minute Post-Assessment</td></tr>
+<tr><td><strong>Depth of Knowledge</strong></td><td>2 (Skills and Concepts), on Webb's Depth of Knowledge scale from 1 (recall) to 4 (extended thinking). <a href="https://www.edutopia.org/blog/webbs-depth-knowledge-increase-rigor-gerald-aungst" target="_blank" rel="noopener">What the levels mean</a></td></tr>
+</tbody>
+</table>
+
+<h3>Objective(s)</h3>
+<ul>
+<li>Explain that a chatbot generates text one word at a time, and that each word is chosen using the context: the question plus every word generated so far.</li>
+<li>Describe each next-word choice as a spin of a non-uniform spinner whose probabilities depend on the context.</li>
+<li>Simulate text generation with the Human LLM Chain, and build a spinner for a context whose probabilities add up to 100.</li>
+<li>Tell training (learning word probabilities from training data) apart from generation (using the context to choose the next word).</li>
+</ul>
+
+<h3>Success criteria</h3>
+<p>By the end of the session, students can:</p>
+<ul>
+<li>Say what the context is at any step of a chatbot's answer.</li>
+<li>Explain why "The cat's favorite thing to do is to ___" and "...to play ___" have different spinners.</li>
+<li>Build a spinner of 2 to 5 reasonable words whose probabilities total 100, with the most likely word getting the biggest share.</li>
+<li>Label the training and generation diagrams and explain the difference between training data and context.</li>
+</ul>
+
+<h3>CSTA 2026 Standards Connections — Middle School</h3>
+<table class="std">
+<thead><tr><th>Standard</th><th>Student activity</th><th>Evidence of learning</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener"><strong>MS-ALG-ML-06</strong></a> Hypothesize how a machine learning model generates classifications or predictions.</td>
+<td>Students model a chatbot's next-word prediction as a context-dependent spinner, act it out in the Human LLM Chain, and build their own spinner in Round 4.</td>
+<td>Human LLM Chain record sheet; worksheet Parts 1–2; Post-Assessment questions 1–2 and 5–6.</td>
+<td>Partially addressed. Students hypothesize how next words are predicted; they do not see how a neural network computes the probabilities.</td>
+</tr>
+<tr>
+<td><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener"><strong>MS-ALG-ML-08</strong></a> Evaluate the features and limitations of a machine learning model.</td>
+<td>Students discuss whether choosing likely words means the chatbot "understands" what it says.</td>
+<td>Worksheet Part 3, question 2; Post-Assessment questions 3–4.</td>
+<td>Introduced. Session 3 returns to limitations with temperature and top-p.</td>
+</tr>
+<tr>
+<td><a href="https://www.thecorestandards.org/Math/Content/7/SP/" target="_blank" rel="noopener"><strong>7.SP.C.7b</strong></a> (Common Core Math) Develop a probability model, which may not be uniform.</td>
+<td>In Round 4 students assign 100 probability points to 2–5 next words.</td>
+<td>Human LLM Chain Round 4.</td>
+<td>Addressed for one context.</td>
+</tr>
+</tbody>
+</table>
+<p>The spinner is a teaching model. A real chatbot does not store one spinner for every possible context; a neural network computes the probabilities for the current context each time. The connections above describe what students do in this session; they are not a claim of formal certification.</p>
+
+<h3>Texas TEKS Connections – Grade 7 Mathematics (19 TAC §111.27)</h3>
+<table class="std">
+<thead><tr><th>Standard</th><th>Student activity</th><th>Evidence of learning</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(B)</strong></a> Select and use different simulations to represent simple and compound events with and without technology.</td>
+<td>In the Human LLM Chain, students spin a spinner to choose each next word, with the paper kit or the virtual version.</td>
+<td>Human LLM Chain record sheet.</td>
+<td>Addressed. Each round is a simple event.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(D)</strong></a> Make predictions and determine solutions using theoretical probability for simple and compound events.</td>
+<td>Students read a non-uniform spinner and predict which next word is most likely.</td>
+<td>Questions on slides 17–19; Human LLM Chain record sheet.</td>
+<td>Addressed for simple events.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(G)</strong></a> Solve problems using data represented in bar graphs, dot plots, and circle graphs, including part-to-whole and part-to-part comparisons and equivalents.</td>
+<td>Each next-word spinner is a circle graph whose sections add up to 100%. In Round 4 students split 100 points among 2–5 words.</td>
+<td>Human LLM Chain Round 4.</td>
+<td>Addressed for circle graphs.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>AI4K12 connections</h3>
+<ul>
+<li>Big Idea 2 – Representation &amp; Reasoning: a probability distribution over next words represents what the model predicts for a context.</li>
+<li>Big Idea 3 – Learning: a chatbot learns its word probabilities from training data.</li>
+<li>Big Idea 4 – Natural Interaction: a chatbot produces fluent language by choosing likely words, which is not the same as understanding.</li>
+</ul>
+
+<h3>Materials</h3>
+<ul>
+<li>Session 2 slides, 33 slides: <a href="slides/session-2-slides.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>Human LLM Chain kit: the starter spinner for "Today I saw a ___", one envelope with a spinner for each starter word, and a blank spinner for Round 4. Or use the <a href="https://llm-human-chain.web.app/" target="_blank" rel="noopener">virtual Human LLM Chain</a>.</li>
+<li>Student Worksheet (Human LLM Chain record sheet and "How Do Chatbots Work?"), Pre-Assessment and Post-Assessment: open their tabs and print them separately.</li>
+</ul>
+
+<h3>Vocabulary terms and definitions</h3>
+<ul>
+<li><strong>Chatbot:</strong> A program that talks with people using language, such as ChatGPT.</li>
+<li><strong>Context:</strong> The question plus every word the chatbot has generated so far. It grows by one word at each step.</li>
+<li><strong>Next-word prediction:</strong> Giving a probability to each word that could come next.</li>
+<li><strong>Probability distribution:</strong> A list of possible next words with their probabilities, adding up to 100%. We draw it as a spinner.</li>
+<li><strong>Training data:</strong> The very large collection of text (books, articles, websites) a chatbot learns from.</li>
+<li><strong>Learning algorithm:</strong> The process that finds patterns in the training data.</li>
+<li><strong>Statistical model:</strong> What training produces: a model that predicts the likely next words for a context.</li>
+<li><strong>Word probabilities:</strong> The model's output for one context: the spinner the chatbot spins to choose the next word.</li>
+</ul>
+
+<h3>Teacher notes</h3>
+<ul>
+<li><strong>"A huge collection of spinners"</strong> (slide 28) is the key image. Every context has its own spinner, so the spinner changes after every word.</li>
+<li><strong>The cat examples add to 100:</strong> play 50 + explore 25 + sleep 13 + eat 12; in 40 + with 35 + on 25; the 35 + my 25 + her 20 + baskets 10 + a 10. Ask students to check one.</li>
+<li><strong>Different sentences are expected.</strong> Every group starts with "Today I saw a ___", but the spins differ, so the sentences differ. Collect three or four on the board and ask why they are different.</li>
+<li><strong>Round 4:</strong> students write 2 to 5 words that could come next and share 100 points among them, giving the most points to the most likely word. Check that the words fit the sentence and the points total 100.</li>
+<li><strong>Words and tokens:</strong> real chatbots predict tokens, which are often whole words but sometimes parts of words. This session says "words" to keep the idea simple.</li>
+</ul>
+
+<h3>Assessment timing</h3>
+<p>Give the <strong>Pre-Assessment</strong> (4 questions, about 5 minutes) at slide 2. It asks whether a chatbot can give different answers, revisits sampling variability from Session 1, and asks what students think AI training means. The <strong>Post-Assessment</strong> (6 questions) takes the last 5 minutes at slide 33. It repeats the Lena question with a new conversation and adds context, the cat, dog and fish probabilities, and the training and generation diagrams. Use the answer keys to choose what to review in the Session 3 recap.</p>
+
+<h2>During the Learning</h2>
+<table class="flow">
+<thead><tr><th>Time</th><th>Slides</th><th>Teacher guidance</th><th>Student activity</th><th>Check for understanding</th></tr></thead>
+<tbody>
+<tr><td>2 min</td><td>1</td><td><p>Today we connect spinners to how chatbots write.</p></td><td><p>Listen.</p></td><td><p>—</p></td></tr>
+<tr><td>5 min</td><td>2</td><td><p>Hand out the Pre-Assessment.</p></td><td><p>Answer the 4 questions alone.</p></td><td><p>—</p></td></tr>
+<tr><td>6 min</td><td>3–6</td><td><p>Recap from Session 1: the probability scale, marble bags, symmetric and asymmetric spinners, sampling error.</p></td><td><p>Answer quick recap questions aloud.</p></td><td><p><strong>Ask:</strong> On an asymmetric spinner, which color comes up most?</p><p><strong>Expect:</strong> the one with the biggest section.</p></td></tr>
+<tr><td>6 min</td><td>7–9</td><td><p>What is a chatbot? It generates one word at a time using the context: the question plus the words so far.</p></td><td><p>Read the eagles example.</p></td><td><p><strong>Ask:</strong> After "Eagles are found", what is the context?</p><p><strong>Expect:</strong> "Where do eagles live?" plus "Eagles are found".</p></td></tr>
+<tr><td>5 min</td><td>10–16</td><td><p>Step through the eagles sentence one word at a time. Point out that the context grows after each word.</p></td><td><p>Predict each next word before it appears.</p></td><td><p><strong>Watch for:</strong> "the chatbot writes the whole sentence at once."</p></td></tr>
+<tr><td>8 min</td><td>17–19</td><td><p>How a chatbot decides: a non-uniform spinner for "The cat's favorite thing to do is to ___", then a new spinner after "play", then after "play in".</p></td><td><p>Check that one spinner adds to 100.</p></td><td><p><strong>Ask:</strong> Why is the spinner after "play" different from the first one?</p><p><strong>Expect:</strong> the context changed, so the likely next words changed.</p></td></tr>
+<tr><td>3 min</td><td>20</td><td><p>Explain the Human LLM Chain: Round 1 starter spinner, Rounds 2–3 envelopes, Round 4 build your own spinner with 100 points.</p></td><td><p>Get the kit or open the virtual version.</p></td><td><p>—</p></td></tr>
+<tr><td>25 min</td><td>21</td><td><p>Run the Human LLM Chain. Circulate and check Round 4 spinners.</p></td><td><p>Spin, record each round on the record sheet, and build a Round 4 spinner.</p></td><td><p><strong>Ask:</strong> Do your Round 4 points add to 100? Which word got the most, and why?</p></td></tr>
+<tr><td>6 min</td><td>22–28</td><td><p>Share sentences. Return to the eagles diagram: each word is a spin, then the context grows. "Think of a chatbot as a huge collection of spinners."</p></td><td><p>Compare sentences with another group.</p></td><td><p><strong>Ask:</strong> We all started the same way. Why are our sentences different?</p><p><strong>Expect:</strong> each word was chosen by a spin.</p></td></tr>
+<tr><td>5 min</td><td>29–30</td><td><p>How a chatbot is trained (training data → learning algorithm → statistical model) and how it generates the next word (context → statistical model → word probabilities).</p></td><td><p>Follow the two diagrams.</p></td><td><p><strong>Ask:</strong> Where do the spinner's probabilities come from?</p><p><strong>Expect:</strong> patterns the model learned from training data.</p></td></tr>
+<tr><td>10 min</td><td>31</td><td><p>Worksheet "How Do Chatbots Work?"</p></td><td><p>Complete Parts 1–3.</p></td><td><p><strong>Watch for:</strong> mixing up training data (what it learned from) with context (what it is answering now).</p></td></tr>
+<tr><td>4 min</td><td>32</td><td><p>Wrap up: word by word; context guides each choice; each choice uses a new probability distribution.</p></td><td><p>Discuss the Quick Check question 2 answers.</p></td><td><p><strong>Ask:</strong> Does choosing likely words mean the chatbot understands?</p></td></tr>
+<tr><td>5 min</td><td>33</td><td><p>Hand out the Post-Assessment.</p></td><td><p>Answer the 6 questions alone.</p></td><td><p>Use the answer key to plan the Session 3 recap.</p></td></tr>
+</tbody>
+</table>
+
+<h2>Summary / Reflection</h2>
+<ul>
+<li>What is the context at each step of your Human LLM Chain sentence? (record sheet)</li>
+<li>Why did your sentence end up different from another group's? (record sheet, last question)</li>
+<li>What is the difference between training data and context? (worksheet Part 3, question 1)</li>
+<li>Does a chatbot understand what it says? (worksheet Part 3, question 2)</li>
+</ul>
+
+<h2>Assessment</h2>
+<ul>
+<li><strong>Pre-Assessment:</strong> 4 questions. Two are multiple choice (why a chatbot gives different answers; sampling variability with a fair coin) and two are open (different answers to the same question; what AI training means).</li>
+<li><strong>Post-Assessment:</strong> 6 questions. Two are multiple choice (why a chatbot gives different answers; why the context changes the spinner), two are open (most likely is not certain; how likely a 10% word is), and two ask students to label the training and text generation diagrams.</li>
+<li><strong>Human LLM Chain record sheet</strong> shows whether students can track the context and build a valid spinner.</li>
+<li><strong>"How Do Chatbots Work?"</strong> shows whether they can separate training from generation.</li>
+<li>Grade the worksheet and discussion with the Rubric tab.</li>
+</ul>
+
+<h2>Differentiation</h2>
+<ul>
+<li>Groups of three: one spins, one reads the envelope, one records. Rotate each round.</li>
+<li>For Round 4, students who need support can start from three words and a 50 / 30 / 20 split.</li>
+<li>Students who finish early can build a second Round 4 spinner for a different context and explain how it changed.</li>
+</ul>
+
+<h2>Extension Activities</h2>
+<ul>
+<li>Swap Round 4 spinners with another group and continue their sentence.</li>
+<li>Write the same start ("For lunch I want ___") and build two spinners: one for a breakfast context and one for a dinner context.</li>
+</ul>
+
+<h3>Teacher references</h3>
+<ul>
+<li><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener">CSTA 2026 middle school standards</a></li>
+<li><a href="https://ai4k12.org/" target="_blank" rel="noopener">AI4K12 Five Big Ideas</a></li>
+<li><a href="https://www.thecorestandards.org/Math/Content/7/SP/" target="_blank" rel="noopener">Common Core Grade 7 Statistics and Probability</a></li>
+<li><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener">Texas Essential Knowledge and Skills for Mathematics (19 TAC Chapter 111), Texas Education Agency</a></li>
+</ul>
+
+    </section>
+    <section class="section" id="sec-pre" data-title="Pre-Assessment (before the session)">
+<p class="q-name">Name: ______________________ &nbsp; Date: ____________</p>
+<p class="q-intro">Answer these 4 questions before Session 2. Questions 1 and 4 ask you to write. For questions 2 and 3, circle <strong>one</strong> letter. It is fine to guess.</p>
+<ol class="quiz">
+<li class="q">
+<p class="q-stem">Do you think a chatbot could give a different answer to the same question if you asked it more than once? Briefly explain your answer.</p>
+<div class="write"></div><div class="write"></div></li>
+
+<li class="q">
+<p class="q-stem">Look at the image below. Lena asks the chatbot the same question twice, but gets two different answers.</p>
+<div class="q-pic"><img style="max-width:min(100%,560px)" src="images/session2/pre-q2-lena-pets.jpg" alt="Lena at her laptop, thinking: Why did it change its answer? She asked: What is the best pet? The chatbot said: Dogs are great. She asked again: What is the best pet? The chatbot said: Many people love cats." /></div>
+<p class="q-part">Why did the chatbot change its answer?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>It searched on the internet and found a different answer the second time</span></li><li><span class="q-letter">B</span><span>It chooses at random from several plausible answers</span></li><li><span class="q-letter">C</span><span>It learns from another user that cats are better, so it updated its answer</span></li><li><span class="q-letter">D</span><span>It is broken</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">We have a coin that is known to be fair (50% heads, 50% tails). You flip it 10 times and surprisingly get 9 heads and 1 tail. If you continue to flip it 500 more times, what do you expect to happen?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>Because there were 9 heads, tails is now more likely on the next flips</span></li><li><span class="q-letter">B</span><span>The results will stay mostly heads, because that is the lucky one so far</span></li><li><span class="q-letter">C</span><span>The ratio of heads to tails will slowly get closer to 50/50</span></li><li><span class="q-letter">D</span><span>It is not possible to predict because flipping is completely random</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">Have you ever heard someone say that an AI can learn or that an AI is being trained? Whether your answer is yes or no, can you please tell briefly what you think “AI learning” or “AI training” means?</p>
+<div class="write"></div><div class="write"></div></li>
+</ol>
+
+<details class="teacher-key"><summary>Answer key (for teachers)</summary>
+<table><thead><tr><th>Q</th><th>Answer</th><th>Checks</th><th>What a wrong answer shows</th></tr></thead><tbody>
+<tr><td>1</td><td>Open</td><td>Whether students already expect different answers to the same question</td><td>Not scored. Look for "yes" with a reason about chance or many possible answers.</td></tr>
+<tr><td>2</td><td><strong>B</strong></td><td>A chatbot chooses among several plausible answers by chance</td><td>Thinks the chatbot looks answers up on the internet (A), learns from other users while chatting (C), or is broken (D)</td></tr>
+<tr><td>3</td><td><strong>C</strong></td><td>Sampling variability from Session 1: with many more flips the ratio gets closer to 50/50</td><td>Gambler's fallacy (A), a "lucky" side (B), or thinks chance gives no information (D)</td></tr>
+<tr><td>4</td><td>Open</td><td>Students' idea of AI training before Session 2</td><td>Not scored. Compare with Post-Assessment questions 5 and 6.</td></tr>
+</tbody></table>
+<p>Score questions 2 and 3, 1 point each. Question 2 matches Post-Assessment question 1, with a different conversation.</p>
+</details>
+
+    </section>
+    <section class="section" id="sec-worksheet" data-title="Student Worksheet">
+<p class="ws-intro">This tab has two separate worksheets. Use "Print this worksheet" to print one of them, or "Print this page" to print all of them, each starting on a new page.</p>
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Worksheet 1: Human LLM Chain Record Sheet</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://llm-human-chain.web.app/" target="_blank" rel="noopener">Virtual version &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<h2>Activity 1 – Human LLM Chain: Record Sheet</h2>
+<p>Write the sentence so far (the context) before each spin, then write the word you spun.</p>
+<table class="fill">
+<thead><tr><th>Round</th><th>Context (sentence so far)</th><th>Word you spun</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Today I saw a</td><td></td></tr>
+<tr><td>2</td><td></td><td></td></tr>
+<tr><td>3</td><td></td><td></td></tr>
+</tbody>
+</table>
+<p><strong>Round 4: Build your own spinner.</strong> Write 2 to 5 words that could come next in your sentence. Share 100 probability points among them, and give the most points to the most likely word.</p>
+<table class="fill">
+<thead><tr><th>Word</th><th>Probability points</th></tr></thead>
+<tbody><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td><strong>Total</strong></td><td><strong>100</strong></td></tr></tbody>
+</table>
+<p>Spin your Round 4 spinner. Your final sentence:</p>
+<div class="write"></div>
+<p>Everyone started with "Today I saw a". Why is your sentence different from another group's?</p>
+<div class="write"></div>
+</div>
+
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Worksheet 2: How Do Chatbots Work?</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://docs.google.com/document/d/1GpDKNtH3XXph1lVdHnet9d30TnhmgDFS/view" target="_blank" rel="noopener">Google Doc &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<h2>Activity 2 – How Do Chatbots Work?</h2>
+<h3>Part 1: How a Chatbot Is Trained</h3>
+<p>The diagram below shows how a chatbot learns from data. Fill in labels A, B, and C. (Fill in the blanks using the Word Bank)</p>
+<div class="ws-pic"><img src="images/worksheets/s2-training-diagram.png" alt="Training diagram: a pile of books and articles labeled Training Data, an arrow to a machine labeled Learning Algorithm, an arrow to a word network around Eagles labeled Statistical Model" /></div>
+<p class="bank"><strong>Word Bank:</strong> Finds patterns in data &nbsp;|&nbsp; Billions of sentences from books &amp; articles &nbsp;|&nbsp; Predicts the likely next words &nbsp;|&nbsp; The words that have been generated so far</p>
+<p>A = ___________________ &nbsp;&nbsp; B = ___________________ &nbsp;&nbsp; C = ____________________</p>
+
+<h3>Part 2: How a Chatbot Generates Text</h3>
+<p>The diagram below shows how a chatbot picks the next word. Fill in labels A, B, and C. (Fill in the blanks using the Word Bank)</p>
+<div class="ws-pic"><img src="images/worksheets/s2-generation-diagram.png" alt="Generation diagram: a box with Where do eagles live? Eagles labeled Context, an arrow to the word network labeled Statistical Model, an arrow to a spinner labeled Word Probabilities" /></div>
+<p class="bank"><strong>Word Bank:</strong> Predicts the likely next words &nbsp;|&nbsp; The question you ask or the words that have already been generated &nbsp;|&nbsp; Finds patterns in data &nbsp;|&nbsp; Billions of sentences from books &amp; articles &nbsp;|&nbsp; Choices for the next word</p>
+<p>A = ___________________ &nbsp;&nbsp; B = ___________________ &nbsp;&nbsp; C = ____________________</p>
+
+<h3>Part 3: Quick Check</h3>
+<p>1. What is the difference between "Training Data" and "Context"?</p>
+<div class="write"></div><div class="write"></div>
+<p>2. A chatbot picks the next word using word probabilities. Does this mean it "understands" what it is saying? Why or why not?</p>
+<div class="write"></div><div class="write"></div>
+</div>
+
+    </section>
+    <section class="section" id="sec-post" data-title="Post-Assessment (after the session)">
+<p class="q-name">Name: ______________________ &nbsp; Date: ____________</p>
+<p class="q-intro">Answer these 6 questions after Session 2. For questions 1 and 2, circle <strong>one</strong> letter. Questions 3 and 4 ask you to write. For questions 5 and 6, write one term in each box.</p>
+<ol class="quiz">
+<li class="q">
+<p class="q-stem">Look at the image below. Lena asks the chatbot the same question twice, but gets two different answers.</p>
+<div class="q-pic"><img style="max-width:min(100%,560px)" src="images/session2/post-q1-lena-fruit.jpg" alt="Lena at her laptop, thinking: Why did the AI give a different answer? She asked: Name a blue fruit. The chatbot said: Blueberries are small and sweet. She asked again: Name a blue fruit. The chatbot said: Grapes can sometimes look blue." /></div>
+<p class="q-part">Why did the chatbot change its answer?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>It searched on the internet and found a different answer the second time</span></li><li><span class="q-letter">B</span><span>It chooses at random from several plausible answers</span></li><li><span class="q-letter">C</span><span>It learns from another user that cats are better, so it updated its answer</span></li><li><span class="q-letter">D</span><span>It is broken</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">A chatbot is writing a story. It starts with: “The …”</p>
+<div class="q-pic"><img style="max-width:min(100%,620px)" src="images/session2/post-q2-penguin-ostrich.jpg" alt="Spinner 1 has two sections, penguin and ostrich. Path A: the spinner lands on penguin, the story is now: The penguin. Spinner A has the words swam, slid and dived. Path B: the spinner lands on ostrich, the story is now: The ostrich. Spinner B has the words ran, pecked and hid." /></div>
+<p class="q-part">Based on the animal chosen, a new spinner is generated to predict the next word. Why does the chatbot use a different spinner for the penguin than for the ostrich?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>Because penguins and ostriches do different things, they are described differently in the documents that were used to train the chatbot</span></li><li><span class="q-letter">B</span><span>The chatbot made a mistake; the spinners should have been the same</span></li><li><span class="q-letter">C</span><span>Because the chatbot picks a new spinner randomly every time</span></li><li><span class="q-letter">D</span><span>Because the chatbot decided it wanted to tell a more exciting story in Path B</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">A chatbot has the following probabilities to choose the next word: cat (60%), dog (30%), fish (10%).</p>
+<div class="q-pic"><img style="max-width:min(100%,260px)" src="images/session2/post-q3-cat-dog-fish.jpg" alt="Spinner with cat 60%, dog 30% and fish 10%" /></div>
+<p class="q-part">A student claims that “because cat has the highest chance, the chatbot is guaranteed to say cat next.” Are they correct? Explain why or why not.</p>
+<div class="write"></div><div class="write"></div></li>
+
+<li class="q">
+<p class="q-stem">The chatbot has the following probabilities to choose the next word: cat: 60%, dog: 30%, fish: 10%.</p>
+<div class="q-pic"><img style="max-width:min(100%,260px)" src="images/session2/post-q3-cat-dog-fish.jpg" alt="Spinner with cat 60%, dog 30% and fish 10%" /></div>
+<p class="q-part">How likely is it for the chatbot to choose the word “fish”? Briefly explain your response.</p>
+<div class="write"></div><div class="write"></div></li>
+
+<li class="q">
+<p class="q-stem">Below is the chatbot <strong>training diagram</strong>.</p>
+<div class="q-pic"><img style="max-width:min(100%,760px)" src="images/session2/post-q5-training-diagram.png" alt="Training diagram: A, a stack of books labeled Billions of sentences from books and articles, then box B labeled Finds patterns in data, then box C labeled Predicts the likely next words" /></div>
+<p class="q-part">Write one term in each box. Each label (B and C) should have only one term.</p>
+<div class="bank">Training data &nbsp;·&nbsp; Context &nbsp;·&nbsp; Word probabilities &nbsp;·&nbsp; Learning algorithm &nbsp;·&nbsp; Statistical model</div>
+<p>B: ______________________ &nbsp;&nbsp; C: ______________________</p></li>
+
+<li class="q">
+<p class="q-stem">The diagram below shows the chatbot <strong>text generation</strong> process.</p>
+<div class="q-pic"><img style="max-width:min(100%,760px)" src="images/session2/post-q6-generation-diagram.png" alt="Text generation diagram: A, the question you ask or the words that have already been generated, for example Where do eagles live? Eagles, then box B labeled Finds patterns in data, then circle C labeled Choices for the next word" /></div>
+<p class="q-part">Write one term in each box. Each label (B and C) should have only one term.</p>
+<div class="bank">Training data &nbsp;·&nbsp; Learning algorithm &nbsp;·&nbsp; Context &nbsp;·&nbsp; Statistical model &nbsp;·&nbsp; Word probabilities</div>
+<p>B: ______________________ &nbsp;&nbsp; C: ______________________</p></li>
+</ol>
+
+<details class="teacher-key"><summary>Answer key (for teachers)</summary>
+<table><thead><tr><th>Q</th><th>Answer</th><th>Checks</th><th>What a wrong answer shows</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>B</strong></td><td>A chatbot chooses among several plausible answers by chance</td><td>Thinks the chatbot looks answers up on the internet (A), learns from other users while chatting (C), or is broken (D)</td></tr>
+<tr><td>2</td><td><strong>A</strong></td><td>The context picks the spinner, and the spinner's probabilities come from the training data</td><td>Thinks the spinner should never change (B), is picked at random (C), or reflects the chatbot's own wishes (D)</td></tr>
+<tr><td>3</td><td>No</td><td>Most likely is not certain. Cat comes up about 60% of the time, so dog or fish can still be chosen.</td><td>Treats the highest probability as guaranteed</td></tr>
+<tr><td>4</td><td>Possible but unlikely, 10%</td><td>Fish comes up about 1 time in 10 spins. A small section is unlikely, not impossible.</td><td>Says fish can never be chosen, or gives a count without explaining it</td></tr>
+<tr><td>5</td><td>B <strong>Learning algorithm</strong>; C <strong>Statistical model</strong></td><td>How a chatbot is trained (slide 29)</td><td>Mixes up training with generation, for example puts Context or Word probabilities in the training diagram</td></tr>
+<tr><td>6</td><td>B <strong>Statistical model</strong>; C <strong>Word probabilities</strong></td><td>How a chatbot generates the next word (slide 30)</td><td>Puts Learning algorithm or Training data in the generation diagram</td></tr>
+</tbody></table>
+<p>Score each question 1 point; for questions 5 and 6 give half a point for each box (6 points in total). Question 1 matches Pre-Assessment question 2, with a different conversation. Questions 5 and 6 can be compared with the student's answer to Pre-Assessment question 4.</p>
+</details>
+
+    </section>
+    <section class="section" id="sec-rubric" data-title="Rubric and Answer Key">
+<p>Score each row from 1 to 4; the total is out of 16.</p>
+<table>
+<thead><tr><th>Criterion</th><th>4 – Exceeds</th><th>3 – Meets</th><th>2 – Approaching</th><th>1 – Beginning</th></tr></thead>
+<tbody>
+<tr><td><strong>Human LLM Chain – Rounds 1–3</strong></td><td>Writes the full context before every spin and explains why their sentence differs from another group's (each word was a spin).</td><td>Writes the context for each round and records each word.</td><td>Records the words but not the growing context.</td><td>Record sheet mostly missing.</td></tr>
+<tr><td><strong>Human LLM Chain – Round 4 spinner</strong></td><td>2–5 words that fit the sentence, points total 100, the most likely word gets the most, and the student can say why.</td><td>Words fit and points total 100.</td><td>Points do not total 100, or some words do not fit.</td><td>Spinner missing.</td></tr>
+<tr><td><strong>Worksheet Parts 1–2 – Diagrams</strong></td><td>All labels correct, and the student can explain the difference between the two diagrams.</td><td>Most labels correct in both diagrams.</td><td>One diagram correct, or labels mixed between training and generation.</td><td>Labels missing or random.</td></tr>
+<tr><td><strong>Worksheet Part 3 – Quick Check</strong></td><td>Explains training data (what it learned from) versus context (what it is answering now), and argues that likely words are not the same as understanding, with an example.</td><td>Both answers correct in their own words.</td><td>One answer correct.</td><td>Answers missing or off topic.</td></tr>
+</tbody>
+</table>
+
+<details class="teacher-key"><summary>Worksheet answer key (for teachers)</summary>
+<table><thead><tr><th>Part</th><th>Expected answer</th></tr></thead><tbody>
+<tr><td>Record sheet, Rounds 1–3</td><td>The context grows by one word each round, for example "Today I saw a" → "Today I saw a dog" → "Today I saw a dog running".</td></tr>
+<tr><td>Record sheet, Round 4</td><td>2–5 words that fit the sentence; points total 100; the most likely word has the most points.</td></tr>
+<tr><td>Record sheet, last question</td><td>Each word was chosen by spinning, so different groups got different words, and each new word changed the next spinner.</td></tr>
+<tr><td>Part 1</td><td>A (Training Data) = Billions of sentences from books &amp; articles; B (Learning Algorithm) = Finds patterns in data; C (Statistical Model) = Predicts the likely next words.</td></tr>
+<tr><td>Part 2</td><td>A (Context) = The question you ask or the words that have already been generated; B (Statistical Model) = Predicts the likely next words; C (Word Probabilities) = Choices for the next word.</td></tr>
+<tr><td>Part 3, question 1</td><td>Training data is the large amount of text the chatbot learned from before you used it. Context is the question you ask plus the words it has generated so far in this answer.</td></tr>
+<tr><td>Part 3, question 2</td><td>No. It picks words that are likely to come next based on patterns in its training data. It can write fluent sentences that are wrong, because probability does not check meaning or facts.</td></tr>
+</tbody></table>
+</details>
+
+    </section>
+  </main>
+
+  <script src="js/materials.js"></script>
+</body>
+</html>

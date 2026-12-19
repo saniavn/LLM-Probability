@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 3: Interactive Exploration - LLM Probability Curriculum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="s3">
+  <div class="mat-bar">
+    <a class="btn btn-back" href="index.html">&#9776; All Sessions</a>
+    <div class="tabs" role="tablist" aria-label="Session materials">
+      <button type="button" role="tab" data-sec="plan" aria-selected="false">Lesson Plan</button>
+      <button type="button" role="tab" data-sec="pre" aria-selected="false">Pre-Assessment</button>
+      <button type="button" role="tab" data-sec="worksheet" aria-selected="false">Student Worksheet</button>
+      <button type="button" role="tab" data-sec="post" aria-selected="false">Post-Assessment</button>
+      <button type="button" role="tab" data-sec="rubric" aria-selected="false">Rubric</button>
+      <a class="slides-link" href="slides/session-3-slides.pdf" target="_blank" rel="noopener">Slides (PDF) &#8599;</a>
+    </div>
+    <a class="btn btn-go" href="https://llm-probability.org" target="_blank" rel="noopener">LLM Probability demo &#8599;</a>
+  </div>
+
+  <main class="sheet">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">Session 3</span>
+        <h1>Interactive Exploration</h1>
+        <p class="sub" id="sec-title">Lesson Plan</p>
+      </div>
+      <button type="button" class="btn btn-print" onclick="window.print()">&#128424;&#65039; Print this page</button>
+    </div>
+
+    <section class="section" id="sec-plan" data-title="Lesson Plan">
+<h2>Lesson overview</h2>
+<table class="lesson-ov">
+<tbody>
+<tr><td><strong>Lesson Title</strong></td><td>Session 3 – Interactive Exploration: Temperature and Top-p in the LLM Probability App</td></tr>
+<tr><td><strong>Grade</strong></td><td>7th grade and up</td></tr>
+<tr><td><strong>Subject</strong></td><td>How chatbots (large language models) generate text</td></tr>
+<tr><td><strong>Duration</strong></td><td>90 minutes, including a 5-minute Pre-Assessment and an 8-minute Post-Assessment. With 45-minute classes, split it into two classes after the Temperature worksheet (slide 27).</td></tr>
+<tr><td><strong>Depth of Knowledge</strong></td><td>3 (Strategic Thinking), on Webb's Depth of Knowledge scale from 1 (recall) to 4 (extended thinking). <a href="https://www.edutopia.org/blog/webbs-depth-knowledge-increase-rigor-gerald-aungst" target="_blank" rel="noopener">What the levels mean</a></td></tr>
+</tbody>
+</table>
+
+<h3>Objective(s)</h3>
+<ul>
+<li>Use the LLM Probability app to see the next-word probabilities a small language model gives for a sentence the student types, and generate text by spinning.</li>
+<li>Explain temperature as reshaping the distribution: a low temperature makes the tallest bars grow ("rich get richer"); a high temperature makes the bars more equal. The order of the words does not change.</li>
+<li>Compute running totals and use a top-p cutoff to decide which words stay on the spinner, then explain why the kept words are rescaled to add up to 100%.</li>
+<li>Compare outputs at different settings and judge when a chatbot's answer can be trusted.</li>
+</ul>
+
+<h3>Success criteria</h3>
+<p>By the end of the session, students can:</p>
+<ul>
+<li>Pick the graph that shows a low temperature and the one that shows a high temperature, and explain why a graph that changes the order of words cannot come from temperature.</li>
+<li>Fill in the running totals for top-p = 0.9 and say which words are kept and which are cut.</li>
+<li>Describe how their sentences changed at temperature 0.5, 1.0 and a high value, and at top-p 0.5 and 1.</li>
+<li>Name settings that give predictable answers and settings that give varied or nonsense answers, and say when each is useful.</li>
+</ul>
+
+<h3>CSTA 2026 Standards Connections — Middle School</h3>
+<table class="std">
+<thead><tr><th>Standard</th><th>Student activity</th><th>Evidence of learning</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener"><strong>MS-ALG-ML-06</strong></a> Hypothesize how a machine learning model generates classifications or predictions.</td>
+<td>Students predict how temperature and top-p will change the next-word graph, then test their predictions in the app.</td>
+<td>Temperature and Top-p worksheets; Post-Assessment questions 1–4, 8–9 and 11.</td>
+<td>Addressed for sampling settings. Students do not see how the model computes the original probabilities.</td>
+</tr>
+<tr>
+<td><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener"><strong>MS-ALG-PS-03</strong></a> Verify the accuracy of an algorithm for given inputs.</td>
+<td>Students apply the top-p cutoff by hand (running totals) and check which words the app keeps.</td>
+<td>Top-p worksheet table; Activity 3 record; Post-Assessment questions 3–7.</td>
+<td>Addressed for the top-p rule.</td>
+</tr>
+<tr>
+<td><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener"><strong>MS-ALG-ML-08</strong></a> Evaluate the features and limitations of a machine learning model.</td>
+<td>Students compare answers at different settings and identify settings that make nonsense or made-up answers more likely.</td>
+<td>Chat activity notes; wrap-up discussion; Post-Assessment questions 10 and 12.</td>
+<td>Partially addressed.</td>
+</tr>
+<tr>
+<td><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener"><strong>MS-SOC-ET-40</strong></a> Evaluate when it is appropriate to use AI and other emerging technologies to solve a problem based on their capabilities, limitations, and environmental impacts.</td>
+<td>Students discuss when a chatbot is helpful and when it is not (brainstorming versus final answers, opinions versus facts).</td>
+<td>Wrap-up discussion (slide 42).</td>
+<td>Introduced. Environmental impacts are not covered.</td>
+</tr>
+</tbody>
+</table>
+<p>The LLM Probability app runs a real small language model, but shows only its next-word step. The connections above describe what students do in this session; they are not a claim of formal certification.</p>
+
+<h3>Texas TEKS Connections – Grade 7 Mathematics (19 TAC §111.27)</h3>
+<table class="std">
+<thead><tr><th>Standard</th><th>Student activity</th><th>Evidence of learning</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(G)</strong></a> Solve problems using data represented in bar graphs, dot plots, and circle graphs, including part-to-whole and part-to-part comparisons and equivalents.</td>
+<td>Students read the app's bar graph and spinner of next-word probabilities and add the percentages to find running totals.</td>
+<td>Activity 1 record; Top-p worksheet table.</td>
+<td>Addressed for bar graphs and circle graphs.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(H)</strong></a> Solve problems using qualitative and quantitative predictions and comparisons from simple experiments.</td>
+<td>Students generate four sentences at each setting and compare how similar or different they are.</td>
+<td>Activity 2 and Activity 3 records; chat activity table.</td>
+<td>Addressed.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.4(D)</strong></a> Solve problems involving ratios, rates, and percents, including multi-step problems involving percent increase and percent decrease, and financial literacy problems.</td>
+<td>Students see that the words kept by top-p are rescaled so they add up to 100%.</td>
+<td>Discussion on slides 28–32.</td>
+<td>Introduced. Students do not compute the rescaled percentages on the worksheet.</td>
+</tr>
+</tbody>
+</table>
+<p>Temperature and top-p go beyond the Grade 7 TEKS. They change the shape of a probability distribution: temperature makes it sharper or flatter, and top-p cuts off the least likely words.</p>
+
+<h3>AI4K12 connections</h3>
+<ul>
+<li>Big Idea 2 – Representation &amp; Reasoning: the bar chart and spinner represent the model's prediction for one context.</li>
+<li>Big Idea 3 – Learning: the model's probabilities come from its training data; temperature and top-p change only how a word is picked from them.</li>
+<li>Big Idea 5 – Societal Impact: deciding when to trust and when to check a chatbot's answer.</li>
+</ul>
+
+<h3>Materials</h3>
+<ul>
+<li>Session 3 slides, 43 slides: <a href="slides/session-3-slides.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>LLM Probability app: <a href="https://llm-probability.org" target="_blank" rel="noopener">llm-probability.org</a>. The first load can take up to two minutes, so open it before class. Students open it in a new window next to the slides.</li>
+<li>Student laptops or Chromebooks, one per student or pair</li>
+<li>Student Worksheet (Temperature worksheet, Top-p worksheet, and an optional record sheet for the app activities), Pre-Assessment and Post-Assessment: open their tabs and print them separately.</li>
+</ul>
+
+<h3>Vocabulary terms and definitions</h3>
+<ul>
+<li><strong>Token:</strong> The piece of text a language model predicts. It is often a whole word and sometimes part of a word. The app shows them as words.</li>
+<li><strong>Temperature:</strong> A setting that reshapes the next-word probabilities. Low: the tallest bars grow and the output is predictable. High: the bars become more equal and the output is more varied.</li>
+<li><strong>Running total (cumulative probability):</strong> The sum of the probabilities so far, starting from the most likely word.</li>
+<li><strong>Top-p:</strong> A cutoff from 0 to 1. Starting from the most likely word, words are kept until the running total reaches top-p; the rest are cut from the spinner.</li>
+<li><strong>Normalization:</strong> After words are cut, the kept probabilities are rescaled so they add up to 100% again.</li>
+<li><strong>Sampling:</strong> Choosing the next word by spinning the spinner.</li>
+<li><strong>Hallucination:</strong> When a chatbot makes up facts or writes something that is not true or does not make sense.</li>
+</ul>
+
+<h3>Teacher notes</h3>
+<ul>
+<li><strong>How the app applies top-p.</strong> The app sorts the words by their original probability, adds them up from the top, and keeps each word until the running total reaches top-p. The word that reaches or passes the cutoff is kept (on slide 30, "eggs" is kept at 61% for top-p 0.6). The kept words are then reshaped by temperature and rescaled to 100%.</li>
+<li><strong>Temperature never changes the order of words</strong>, only how tall the bars are. If a graph puts a different word on top, it did not come from changing the temperature.</li>
+<li><strong>Range of the temperature slider.</strong> The app's slider goes from 0 to 4. Above about 2 the output becomes close to random, which is why Activity 2 uses a very high value to make the effect obvious.</li>
+<li><strong>Same settings, different sentences.</strong> Unless temperature or top-p is near 0, spinning again with the same settings gives different sentences. This is the Session 1 and 2 idea again: each word is a spin.</li>
+<li><strong>The chat page</strong> uses the same model for a whole answer. Temperature 0 with top-p 0 always picks the most likely word, so the same question gives the same answer every time.</li>
+</ul>
+
+<h3>Assessment timing</h3>
+<p>Give the <strong>Pre-Assessment</strong> (4 questions, about 5 minutes) at slide 2. It asks what hallucination means, how a chatbot generates text (from Session 2) and how a chatbot builds an answer from context, because students have not yet met temperature or top-p. The <strong>Post-Assessment</strong> (12 questions, about 8 minutes) at slide 43 checks this session's ideas. Its answer key says which ideas each question checks.</p>
+
+<h2>During the Learning</h2>
+<table class="flow">
+<thead><tr><th>Time</th><th>Slides</th><th>Teacher guidance</th><th>Student activity</th><th>Check for understanding</th></tr></thead>
+<tbody>
+<tr><td>1 min</td><td>1</td><td><p>Today we try a real language model and learn two settings that change how it picks words.</p></td><td><p>Listen.</p></td><td><p>—</p></td></tr>
+<tr><td>5 min</td><td>2</td><td><p>Hand out the Pre-Assessment.</p></td><td><p>Answer the 4 questions alone.</p></td><td><p>—</p></td></tr>
+<tr><td>3 min</td><td>3–7</td><td><p>Recap: probability, asymmetric spinners, sampling error.</p></td><td><p>Answer recap questions aloud.</p></td><td><p>—</p></td></tr>
+<tr><td>4 min</td><td>8–18</td><td><p>Recap: a chatbot picks one word at a time by spinning a spinner chosen by the context.</p></td><td><p>Explain the eagles diagram to a partner.</p></td><td><p><strong>Ask:</strong> What changes after each word?</p><p><strong>Expect:</strong> the context, and so the spinner.</p></td></tr>
+<tr><td>3 min</td><td>19–21</td><td><p>Open llm-probability.org in a new window next to the slides.</p></td><td><p>Open the app.</p></td><td><p>—</p></td></tr>
+<tr><td>8 min</td><td>22–23</td><td><p>Activity 1: clear the text, type a sentence start, Predict the Next Word, find the tallest bar, then Spin to Choose at least 5 times.</p></td><td><p>Record their sentence (Activity 1 record).</p></td><td><p><strong>Ask:</strong> Did the tallest bar always win?</p><p><strong>Expect:</strong> no; it is the most likely, not certain.</p></td></tr>
+<tr><td>4 min</td><td>24</td><td><p>Temperature: low makes the tall bars taller ("rich get richer"); high makes the bars more equal. The order stays the same.</p></td><td><p>Predict what temperature 0.5 will do to "For breakfast I eat".</p></td><td><p><strong>Watch for:</strong> thinking temperature adds new words or reorders them.</p></td></tr>
+<tr><td>10 min</td><td>25–26</td><td><p>Activity 2: "For breakfast I eat" at temperature 1.0, 0.5 and a high value, top-p 0.9; four sentences each.</p></td><td><p>Fill in the Activity 2 record and compare.</p></td><td><p><strong>Ask:</strong> Which setting gave the most similar sentences? The most different?</p><p><strong>Expect:</strong> low temperature most similar; high temperature most different.</p></td></tr>
+<tr><td>7 min</td><td>27</td><td><p>Temperature worksheet.</p></td><td><p>Complete the worksheet.</p></td><td><p><strong>Ask:</strong> Which graph shows "rich get richer", and which shows "more equal"?</p><p><strong>Expect:</strong> C is "rich get richer" and A is "more equal"; Run stays first in both.</p></td></tr>
+<tr><td>6 min</td><td>28–32</td><td><p>Running totals, the top-p cutoff (slide 30, top-p 0.6), and normalization of the kept words to 100%.</p></td><td><p>Compute two running totals aloud.</p></td><td><p><strong>Ask:</strong> With top-p 0.6, why is "eggs" kept but "oatmeal" cut?</p><p><strong>Expect:</strong> "eggs" brings the total to 61%, reaching 60%; after that, words are cut.</p></td></tr>
+<tr><td>7 min</td><td>33</td><td><p>Top-p worksheet, with the app open next to it.</p></td><td><p>Complete the table and the two questions.</p></td><td><p><strong>Watch for:</strong> adding probabilities out of order, or cutting the word that crosses the limit.</p></td></tr>
+<tr><td>7 min</td><td>34–35</td><td><p>Activity 3: "For breakfast I eat" with top-p 0.5 and then 1, temperature 1.0; four sentences each.</p></td><td><p>Fill in the Activity 3 record.</p></td><td><p><strong>Ask:</strong> What happened to the number of bars when top-p was 0.5?</p><p><strong>Expect:</strong> fewer words were left.</p></td></tr>
+<tr><td>10 min</td><td>36–38</td><td><p>Chat page: ask one question at several settings, four times each, and look for a "sweet spot".</p></td><td><p>Fill in the chat activity table.</p></td><td><p><strong>Ask:</strong> Which settings gave the same answer every time? Why?</p></td></tr>
+<tr><td>7 min</td><td>39–42</td><td><p>Wrap up: temperature reshapes the probabilities; top-p controls how many words are on the spinner. Lead the discussion questions.</p></td><td><p>Discuss in pairs, then share.</p></td><td><p><strong>Ask:</strong> When is a chatbot helpful, and when should you check its answer?</p></td></tr>
+<tr><td>8 min</td><td>43</td><td><p>Hand out the Post-Assessment.</p></td><td><p>Answer the 12 questions alone.</p></td><td><p>Use the answer key to see which ideas to revisit.</p></td></tr>
+</tbody>
+</table>
+
+<h2>Summary / Reflection</h2>
+<ul>
+<li>What does temperature change, and what does it not change? (Temperature worksheet)</li>
+<li>How does top-p decide which words stay on the spinner? (Top-p worksheet)</li>
+<li>Which settings gave the best and the worst answers in the chat activity? (Chat activity table)</li>
+<li>When is a chatbot helpful and when is it not, for example brainstorming versus final answers, or opinions versus facts? (discussion)</li>
+</ul>
+
+<h2>Assessment</h2>
+<ul>
+<li><strong>Pre-Assessment:</strong> 4 multiple-choice questions on hallucination, word-by-word generation, and how a chatbot uses context to build an answer.</li>
+<li><strong>Post-Assessment:</strong> 12 questions on temperature, top-p, expected counts and hallucination.</li>
+<li><strong>Temperature and Top-p worksheets</strong> show whether students can predict and compute the effect of each setting.</li>
+<li><strong>Activity records and the chat table</strong> show whether they can connect settings to the variety of the output.</li>
+<li>Grade the worksheet and discussion with the Rubric tab.</li>
+</ul>
+
+<h2>Differentiation</h2>
+<ul>
+<li>Pairs: one student drives the app, the other records, then switch at each activity.</li>
+<li>For the Top-p worksheet, students who need support can fill in the running totals with a calculator before deciding Keep or Cut.</li>
+<li>Students who finish early can find the smallest top-p that still keeps three words for their own sentence in the app.</li>
+</ul>
+
+<h2>Extension Activities</h2>
+<ul>
+<li>Find a sentence start where the tallest bar is above 80%. What happens at high temperature?</li>
+<li>Write a short guide for a younger student: "Which settings should I use for a story? For a fact?"</li>
+</ul>
+
+<h3>Teacher references</h3>
+<ul>
+<li><a href="https://csteachers.org/middle-school-foundational-standards/" target="_blank" rel="noopener">CSTA 2026 middle school standards</a></li>
+<li><a href="https://ai4k12.org/" target="_blank" rel="noopener">AI4K12 Five Big Ideas</a></li>
+<li><a href="https://github.com/saniavn/llm-probability-sourcse-code/tree/stateless-version" target="_blank" rel="noopener">LLM Probability source code</a></li>
+<li><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener">Texas Essential Knowledge and Skills for Mathematics (19 TAC Chapter 111), Texas Education Agency</a></li>
+</ul>
+
+    </section>
+    <section class="section" id="sec-pre" data-title="Pre-Assessment (before the session)">
+<p class="q-name">Name: ______________________ &nbsp; Date: ____________</p>
+<p class="q-intro">Answer these 4 questions before Session 3. Circle <strong>one</strong> letter for each question. It is fine to guess.</p>
+<ol class="quiz">
+<li class="q">
+<p class="q-stem">Sometimes people say that AI chatbots (like ChatGPT) “hallucinate” or “confabulate”. What do you think that means?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>I haven’t heard of it before</span></li><li><span class="q-letter">B</span><span>It means the chatbot can generate responses like a human</span></li><li><span class="q-letter">C</span><span>It means the chatbot can confidently say something that is false or made up</span></li><li><span class="q-letter">D</span><span>It means the chatbot has a virus or it is broken</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">How does a chatbot generate responses?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>It generates one word at a time, considering previous words to decide the next</span></li><li><span class="q-letter">B</span><span>It picks a word from a list of the 100 most common words, and then moves on to the next</span></li><li><span class="q-letter">C</span><span>It memorizes and repeats entire sentences it learned before</span></li><li><span class="q-letter">D</span><span>I am not sure</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">In the history class, 4 students ask a chatbot “When did Leonardo da Vinci paint the Mona Lisa?” and the chatbot answered “Leonardo painted the Mona Lisa in 1815.” This is impossible: Da Vinci died in 1519. AI researchers have a special name for when an AI chatbot makes up facts like this. Do you know what it is called?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>A virus</span></li><li><span class="q-letter">B</span><span>A hallucination</span></li><li><span class="q-letter">C</span><span>A glitch</span></li><li><span class="q-letter">D</span><span>A mistake</span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">Four friends ask a chatbot: “Why do cats purr?” and the chatbot responds: “Cats purr to show their feelings.” The friends are arguing about how the chatbot is giving this answer. Who do you agree with?</p>
+<div class="q-pic"><img style="max-width:min(100%,780px)" src="images/session3/pre-q4-cats-purr.jpg" alt="Four friends at a table with a laptop. Ravi: It used our question as context to calculate which word is likely to come first. It picked one word, then used that new context to calculate the next word, building the answer step-by-step. Emily: It doesn't look at our question at all. It just picks words randomly from the dictionary to see what happens. Jayden: I think it took a bunch of words about cats and rearranged them based on grammar until they made a perfect sentence. Noah: I think the chatbot just memorized a list of grammar rules, like verb comes after noun, so it doesn't need to calculate probabilities." /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>I agree with Ravi</span></li><li><span class="q-letter">B</span><span>I agree with Emily</span></li><li><span class="q-letter">C</span><span>I agree with Jayden</span></li><li><span class="q-letter">D</span><span>I agree with Noah</span></li></ul></li>
+</ol>
+
+<details class="teacher-key"><summary>Answer key (for teachers)</summary>
+<table><thead><tr><th>Q</th><th>Answer</th><th>Checks</th><th>What a wrong answer shows</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>C</strong></td><td>What "hallucination" means for a chatbot</td><td>Has not heard the term (A), thinks it means sounding human (B), or thinks the chatbot is broken (D)</td></tr>
+<tr><td>2</td><td><strong>A</strong></td><td>A chatbot generates one word at a time using the words before it (Session 2)</td><td>Thinks it uses a fixed list of common words (B) or repeats memorized sentences (C)</td></tr>
+<tr><td>3</td><td><strong>B</strong></td><td>The name for made-up facts</td><td>Calls it a virus, a glitch or a simple mistake</td></tr>
+<tr><td>4</td><td><strong>A</strong> (Ravi)</td><td>The question is the context, and each new word is chosen from probabilities and added to the context</td><td>Thinks words are random with no context (Emily), rearranged by grammar (Jayden), or produced by fixed rules without probabilities (Noah)</td></tr>
+</tbody></table>
+<p>Score 1 point for each question (4 points). Questions 2 and 4 check what students kept from Session 2. Questions 1 and 3 introduce hallucination, which comes back in Post-Assessment question 10 and the wrap-up discussion.</p>
+</details>
+
+    </section>
+    <section class="section" id="sec-worksheet" data-title="Student Worksheet">
+<p class="ws-intro">Session 3 has two worksheets: Temperature and Top-p. An optional record sheet for the app activities follows them. Use "Print this worksheet" to print one of them, or "Print this page" to print all of them, each starting on a new page.</p>
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Worksheet 1: Temperature</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://docs.google.com/document/d/1adXA0CgInaAHhGsoqyzysuh7opBzKKRX/view" target="_blank" rel="noopener">Google Doc &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<h2>Temperature: Predict the Final Graph</h2>
+<h3>Temperature (Reshaping the distribution)</h3>
+<p><strong>Note:</strong> Temperature value is between 0 and 4. The default value is 1.</p>
+<p><strong>Low Temp (close to 0):</strong> taller bars grow and shorter bars shrink (“rich get richer”). <strong>High Temp (close to 4):</strong> taller bars shrink and shorter bars grow (“everyone gets more equal”).</p>
+<div class="ws-pic"><img src="images/worksheets/s3-temperature-rule.png" alt="A cat, dog, fish graph at the top. Arrow left to Low Temperature (T = 0.1): cat about 90, dog and fish very small. Arrow right to High Temperature (T = 2.0): cat 40, dog 30, fish 30." /></div>
+<p>The temperature slider is currently set to 1, as shown below. This produced the histogram of possible next words as shown in the graph below. How would you change the temperature slider to reshape the distribution so that the “rich get richer”? Should the temperature slider be moved to the left or to the right? Explain why.</p>
+<div class="ws-pic"><img src="images/worksheets/s3-temperature-slider-happy.png" alt="Temperature slider from 0 to 4, set to 1, and a bar graph: Happy about 35, Sad about 25, Angry 20, Excited 20" /></div>
+<div class="write"></div><div class="write"></div>
+<p>The temperature slider is currently set to 1, as shown below. This produced the histogram of possible next words as shown in the graph below. How would you change the temperature slider to reshape the distribution so that everyone gets more equal? Should the temperature slider be moved to the left or to the right? Explain why.</p>
+<div class="ws-pic"><img src="images/worksheets/s3-temperature-slider-happy.png" alt="Temperature slider from 0 to 4, set to 1, and a bar graph: Happy about 35, Sad about 25, Angry 20, Excited 20" /></div>
+<div class="write"></div><div class="write"></div>
+<p><strong>Rule:</strong> Temperature’s value changes how spread out the probabilities are. Consider this probability distribution when the temperature is 1. Changing the temperature will change the distribution. Here are some possible new distributions:</p>
+<div class="ws-pic"><img src="images/worksheets/s3-original-and-abc.png" alt="Original Graph: Run about 47, Jump about 32, Play about 12, Sleep about 8. Distribution A: Run 28, Jump 25, Play 20, Sleep 20. Distribution B: Run 50, Jump 25, Play 15, Sleep 10. Distribution C: Run 80, Jump 15, Play 10, Sleep 3." /></div>
+<p>Which graph shows the “rich get richer”? __________________________ Why?</p>
+<div class="write"></div>
+<p>Which graph shows everyone gets more equal? __________________________ Why?</p>
+<div class="write"></div>
+</div>
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Worksheet 2: Top-p</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://docs.google.com/document/d/1GgZhFjJaAGq7DTSFdaIO-nROU92KMsiq/view" target="_blank" rel="noopener">Google Doc &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<h2>Top-p Cutoff</h2>
+<p><strong>The Setup:</strong> The AI has already read the text and created a Base List of probable next words. <strong>Your Job:</strong> Predict how Top-p and Temperature change the final graph.</p>
+<p><strong>Top-p (The "Cumulative Sum" Cutoff):</strong> Default value 0.9</p>
+<p><strong>Visual Rule:</strong> Think of Top-p as a Gate. It starts open at the left (highest probability) and closes once the running total reaches the limit.</p>
+<p><strong>Top-p Setting: 0.90 (90%)</strong></p>
+<p>Type in the percentage and keep or cut a word in the box below.</p>
+<table class="fill">
+<thead><tr><th>Word Rank</th><th>Word</th><th>Probability</th><th>Running Total</th><th>Keep or Cut?</th></tr></thead>
+<tbody>
+<tr><td>#1</td><td>the</td><td>60%</td><td>60%</td><td>Keep</td></tr>
+<tr><td>#2</td><td>a</td><td>20%</td><td>60% + 20% = 80%</td><td>Keep</td></tr>
+<tr><td>#3</td><td>my</td><td>8%</td><td>80% + 8% = ______%</td><td>______</td></tr>
+<tr><td>#4</td><td>one</td><td>5%</td><td>____% + 5% = ____%</td><td>______</td></tr>
+<tr><td>#5</td><td>this</td><td>5%</td><td>____% + 5% = ____%</td><td>Cut</td></tr>
+</tbody>
+</table>
+<h3>Base List Graph</h3>
+<div class="ws-pic"><img src="images/worksheets/s3-topp-base-list.png" alt="Bar graph: the 60, a 20, my 8, one 5, this 5, with running totals 60%, 80%, 88%, 93% and 98% marked in red brackets" /></div>
+<p>If top-p is reduced, what happens? &nbsp; __ Fewer words remain &nbsp; __ All words stay &nbsp; __ More words will appear</p>
+<p>Why did you pick that answer?</p>
+<div class="write"></div>
+<p>If top-p is raised, what happens? &nbsp; __ Fewer words remain &nbsp; __ All words stay &nbsp; __ More words will appear</p>
+<p>Why did you pick that answer?</p>
+<div class="write"></div>
+</div>
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Optional: LLM Probability App Record Sheet</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://llm-probability.org" target="_blank" rel="noopener">LLM Probability app &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<p>Students can use this sheet to note their sentences and settings during Activities 1–3 and the chat activity. It is not one of the two worksheets.</p>
+<h2>Activity 1 – Try the App</h2>
+<ol>
+<li>Click "Clear Text" and make sure the context box is empty.</li>
+<li>Type your own sentence start in the top-left box.</li>
+<li>Click "Predict the Next Word" and find the tallest bar.</li>
+<li>Click "Spin to Choose." The chosen word joins your sentence and the charts update.</li>
+<li>Repeat "Spin to Choose" at least 5 times.</li>
+</ol>
+<p>Your sentence start: ________________________________ &nbsp; Tallest bar: ____________</p>
+<p>Your sentence after 5 spins:</p>
+<div class="write"></div>
+
+<h2>Activity 2 – Temperature</h2>
+<p>Clear the text, type "For breakfast I eat", click "Predict the Next Word", then spin 5 times. Record the sentence. Do this 4 times for each setting. Keep top-p at 0.9.</p>
+<table class="fill">
+<thead><tr><th>Setting</th><th>Sentence 1</th><th>Sentence 2</th><th>Sentence 3</th><th>Sentence 4</th></tr></thead>
+<tbody>
+<tr><td>Moderate: temperature 1.0</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Low: temperature 0.5</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>High: temperature 3.9</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+<p>Which setting gave the most variation? ____________ &nbsp; Which gave the most uniform (alike) sentences? ____________</p>
+
+<h2>Activity 3 – Top-p</h2>
+<p>Keep temperature at 1.0. Clear the text, type "For breakfast I eat", click "Predict the Next Word", set top-p, then spin 5 times. Record the sentence. Do this 4 times for each setting.</p>
+<table class="fill">
+<thead><tr><th>Setting</th><th>Sentence 1</th><th>Sentence 2</th><th>Sentence 3</th><th>Sentence 4</th></tr></thead>
+<tbody>
+<tr><td>Top-p 0.5</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Top-p 1</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Chat Activity – Ask an AI a Question</h2>
+<p>Your question: ________________________________________________</p>
+<p>Submit the same question 4 times at each setting. Note what changes.</p>
+<table class="fill">
+<thead><tr><th>Temperature</th><th>Top-p</th><th>What did you notice?</th></tr></thead>
+<tbody>
+<tr><td>0.7</td><td>0.9</td><td></td></tr>
+<tr><td>0.0</td><td>0.0</td><td></td></tr>
+<tr><td>0.0</td><td>0.5</td><td></td></tr>
+<tr><td>0.9</td><td>0.7</td><td></td></tr>
+<tr><td>2.0</td><td>1.0</td><td></td></tr>
+<tr><td>Your choice: ____</td><td>____</td><td></td></tr>
+</tbody>
+</table>
+
+<h2>Discussion</h2>
+<p>Which settings gave the best response? Temperature ______, Top-p ______</p>
+<p>Which settings gave the worst response? Temperature ______, Top-p ______</p>
+<p>What is one thing you would do differently when using a chatbot, and why?</p>
+<div class="write"></div>
+<p>When is a chatbot helpful and when is it not? (for example, brainstorming vs. final answers, opinions vs. facts)</p>
+<div class="write"></div><div class="write"></div>
+</div>
+
+    </section>
+    <section class="section" id="sec-post" data-title="Post-Assessment (after the session)">
+<p class="q-name">Name: ______________________ &nbsp; Date: ____________</p>
+<p class="q-intro">Answer these 12 questions after Session 3. For most questions, circle <strong>one</strong> letter. Question 9 asks you to write.</p>
+<ol class="quiz">
+<li class="q">
+<p class="q-stem">If the temperature value is low (close to 0), which words will AI prefer?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>Mostly the highest probability words</li><li><span class="q-letter">B</span>A wide variety of words, including many low probability ones</li><li><span class="q-letter">C</span>Mostly low probability words rather than the highest ones</li><li><span class="q-letter">D</span>Every word becomes equally likely</li></ul></li>
+
+<li class="q">
+<p class="q-stem">If the temperature value is high, what will happen?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>The distribution will become flatter, and the AI will choose from a wide range of words, including many less probable ones</li><li><span class="q-letter">B</span>The distribution will become sharper, and the AI will primarily choose from a very limited number of the most probable words</li><li><span class="q-letter">C</span>The probabilities will remain unchanged, but the AI will only select from the words with a probability of 50% or more</li><li><span class="q-letter">D</span>The probabilities will be random, so we can't predict which words will be assigned high probabilities</li></ul></li>
+
+<li class="q">
+<p class="q-stem">If top-p is reduced from 1 to 0.5 (meaning 50%), which word(s) will remain in the chart below?</p>
+<div class="q-pic"><img class="narrow" src="images/session3/q3-chart.png" alt="Word probabilities chart: cat 60%, dog 30%, fish 10%" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>Cat</li><li><span class="q-letter">B</span>Cat and dog</li><li><span class="q-letter">C</span>Dog and fish</li><li><span class="q-letter">D</span>Dog</li></ul></li>
+
+<li class="q">
+<p class="q-stem">If top-p is reduced from 1 to 0.9 (meaning 90%), which word(s) will stay in the chart below?</p>
+<div class="q-pic"><img class="narrow" src="images/session3/q4-chart.png" alt="Word probabilities chart: cat 60%, dog 30%, fish 10%" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>Cat</li><li><span class="q-letter">B</span>Cat and dog</li><li><span class="q-letter">C</span>Dog and fish</li><li><span class="q-letter">D</span>Dog</li></ul></li>
+
+<li class="q">
+<p class="q-stem">The chart below shows the probability distribution of the next possible word when top-p = 1. If the chatbot predicts 100 times, how many times do you expect it to choose "dog"?</p>
+<div class="q-pic"><img src="images/session3/q5-chart.png" alt="Word probabilities chart: cat 50%, dog 25%, fish 10%, bird 8%, horse 7%" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>20</li><li><span class="q-letter">B</span>25</li><li><span class="q-letter">C</span>30</li><li><span class="q-letter">D</span>50</li></ul></li>
+
+<li class="q">
+<p class="q-stem">The chart below shows the probability distribution of the next possible word when top-p = 1. If we reduce the top-p to 0.85, which chart shows the words that will be removed?</p>
+<div class="q-pic"><img src="images/session3/q6-chart.png" alt="Word probabilities chart: cat 50%, dog 25%, fish 10%, bird 8%, horse 7%" /></div>
+<div class="q-pic"><img src="images/session3/q6-left-right.png" alt="Two charts. Left: cat kept; dog, fish, bird and horse removed. Right: cat, dog and fish kept; bird and horse removed." /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>Right</li><li><span class="q-letter">B</span>Left</li><li><span class="q-letter">C</span>Both</li><li><span class="q-letter">D</span>Neither</li></ul></li>
+
+<li class="q">
+<p class="q-stem">The chart below shows the probability distribution of the next possible word when top-p = 1. If we reduce the top-p to 0.5, which chart shows the words that will be removed?</p>
+<div class="q-pic"><img src="images/session3/q7-chart.png" alt="Word probabilities chart: cat 50%, dog 25%, fish 10%, bird 8%, horse 7%" /></div>
+<div class="q-pic"><img src="images/session3/q6-left-right.png" alt="Two charts. Left: cat kept; dog, fish, bird and horse removed. Right: cat, dog and fish kept; bird and horse removed." /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>Right</li><li><span class="q-letter">B</span>Left</li><li><span class="q-letter">C</span>Both</li><li><span class="q-letter">D</span>Neither</li></ul></li>
+
+<li class="q">
+<p class="q-stem">What do you think will happen if we increase the temperature value? How will this change the chance of the AI choosing a word like "cat" compared to a least likely word like "horse"?</p>
+<div class="q-pic"><img src="images/session3/q8-chart.png" alt="Word probabilities chart: cat 50%, dog 25%, fish 10%, bird 8%, horse 7%" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>The probability of "cat" would increase, and the probability of "horse" would decrease. The model becomes more predictable</li><li><span class="q-letter">B</span>The probability of "cat" would decrease, and the probability of "horse" would increase</li><li><span class="q-letter">C</span>The probability of "cat" and "horse" would both increase. The model gets more options</li><li><span class="q-letter">D</span>The probabilities would not change. Temperature only affects which words are considered, not their individual probabilities</li></ul></li>
+
+<li class="q">
+<p class="q-stem">What happens to the probability of "horse" if we increase the temperature value? Will it go up or down? Why?</p>
+<div class="q-pic"><img src="images/session3/q9-chart.png" alt="Word probabilities chart: cat 50%, dog 25%, fish 10%, bird 8%, horse 7%" /></div>
+<div class="write"></div><div class="write"></div><div class="write"></div></li>
+
+<li class="q">
+<p class="q-stem">Based on your understanding of temperature and top-p, which setting do you think is more likely to cause the AI to "hallucinate" (make up facts or generate nonsensical information)?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>A very low temperature and a low top-p</li><li><span class="q-letter">B</span>A very high temperature and a high top-p</li><li><span class="q-letter">C</span>A moderate temperature and top-p</li><li><span class="q-letter">D</span>Neither, as hallucination is caused by flawed training data, not these</li></ul></li>
+
+<li class="q">
+<p class="q-stem">The graph below is our original graph and temperature is set to 1. Which graph below shows a low temperature (close to 0), and which shows a much higher temperature?</p>
+<div class="q-pic"><img class="narrow" src="images/session3/q11-chart.png" alt="Word probabilities chart: cat 60%, dog 30%, fish 10%" /></div>
+<div class="q-pic"><img src="images/session3/q11-left-right.png" alt="Two charts. Left: cat 80%, dog 15%, fish 1%. Right: cat 40%, dog 35%, fish 25%." /></div>
+<p class="q-part">Low temperature (close to 0):</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>Left</li><li><span class="q-letter">B</span>Right</li><li><span class="q-letter">C</span>None</li><li><span class="q-letter">D</span>The original graph</li></ul>
+<p class="q-part">A much higher temperature:</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>Left</li><li><span class="q-letter">B</span>Right</li><li><span class="q-letter">C</span>None</li><li><span class="q-letter">D</span>The original graph</li></ul></li>
+
+<li class="q">
+<p class="q-stem">Two students are discussing how to make a chatbot response sound more real, as shown below. What do you think will most likely happen if they apply both settings at the same time?</p>
+<div class="q-pic"><img class="narrow" src="images/session3/q12-students.png" alt="Two students at a laptop. One says: We should set the temperature to a very low value. The other says: We should set top-p to 0.3." /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>The chatbot will only generate the most likely word, nearly every time</li><li><span class="q-letter">B</span>The chatbot will generate completely random outputs, including low-probability words</li><li><span class="q-letter">C</span>The chatbot will become more predictable because both settings reduce randomness</li><li><span class="q-letter">D</span>The chatbot will stop working because these settings are incompatible</li></ul></li>
+
+</ol>
+<details class="teacher-key"><summary>Answer key (for teachers)</summary>
+<table><thead><tr><th>Q</th><th>Answer</th><th>Checks</th><th>What a wrong answer shows</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>A</strong></td><td>Low temperature sharpens the distribution</td><td>Reverses the effect of temperature</td></tr>
+<tr><td>2</td><td><strong>A</strong></td><td>High temperature flattens the distribution</td><td>Reverses temperature, or mixes it up with top-p</td></tr>
+<tr><td>3</td><td><strong>A</strong></td><td>Top-p 0.5: cat alone reaches 60%, so only cat stays</td><td>Adds words past the cutoff, or keeps the wrong end of the list</td></tr>
+<tr><td>4</td><td><strong>B</strong></td><td>Top-p 0.9: 60% + 30% = 90%, so cat and dog stay</td><td>Stops too early or keeps every word</td></tr>
+<tr><td>5</td><td><strong>B</strong></td><td>Expected count: 25% of 100 predictions is 25</td><td>Reads another bar, or treats the most likely word as certain</td></tr>
+<tr><td>6</td><td><strong>A</strong></td><td>Top-p 0.85: 50% + 25% + 10% = 85%, so bird and horse are removed (Right)</td><td>Cuts too much or too little</td></tr>
+<tr><td>7</td><td><strong>B</strong></td><td>Top-p 0.5: cat alone reaches 50%, so dog, fish, bird and horse are removed (Left)</td><td>Cuts too little</td></tr>
+<tr><td>8</td><td><strong>B</strong></td><td>Higher temperature: "cat" goes down and "horse" goes up</td><td>Reverses temperature, or thinks temperature only changes which words are considered</td></tr>
+<tr><td>9</td><td>Up</td><td>A higher temperature flattens the distribution, so less likely words such as "horse" get more probability</td><td>Says down, or gives no reason</td></tr>
+<tr><td>10</td><td><strong>B</strong></td><td>High temperature and high top-p make unlikely words more likely to be chosen</td><td>Thinks the settings cannot affect made-up output</td></tr>
+<tr><td>11</td><td>Low: <strong>A</strong> (Left)<br />High: <strong>B</strong> (Right)</td><td>Left is sharper (cat 80%); Right is flatter (40%, 35%, 25%)</td><td>Reverses temperature</td></tr>
+<tr><td>12</td><td><strong>C</strong></td><td>Very low temperature and low top-p both reduce randomness</td><td>Thinks the settings conflict, or that low values add randomness</td></tr>
+</tbody></table>
+<p>Score 1 point for each of questions 1–8, 10 and 12; up to 2 points for question 9 (direction and reason); and 1 point for each part of question 11. Total: 14 points. The training and text generation diagram questions are now in the Session 2 Post-Assessment (questions 5 and 6).</p>
+</details>
+
+    </section>
+    <section class="section" id="sec-rubric" data-title="Rubric and Answer Key">
+<p>Score each row from 1 to 4; the total is out of 20.</p>
+<table>
+<thead><tr><th>Criterion</th><th>4 – Exceeds</th><th>3 – Meets</th><th>2 – Approaching</th><th>1 – Beginning</th></tr></thead>
+<tbody>
+<tr><td><strong>Activities 1–3 – Records</strong></td><td>All sentences recorded; explains which settings gave the most and least variation and links it to temperature and top-p.</td><td>Most sentences recorded and the variation questions answered correctly.</td><td>Some sentences recorded; comparison missing or incorrect.</td><td>Records mostly missing.</td></tr>
+<tr><td><strong>Temperature worksheet</strong></td><td>Moves the slider left for "rich get richer" and right for "more equal", with reasons; picks C for "rich get richer" and A for "more equal", and explains that the order of the words stays the same.</td><td>Correct slider directions and correct graphs with a short reason.</td><td>One or two of the four answers correct.</td><td>Answers missing or not linked to the rule.</td></tr>
+<tr><td><strong>Top-p worksheet</strong></td><td>All running totals and Keep/Cut correct, including keeping the word that crosses 90%; explains why fewer or more words remain.</td><td>Running totals correct and most Keep/Cut decisions correct; both multiple-choice answers correct.</td><td>Some running totals correct; Keep/Cut decisions inconsistent.</td><td>Table mostly blank.</td></tr>
+<tr><td><strong>Chat activity</strong></td><td>Notes for every setting; explains why temperature 0 and top-p 0 give the same answer every time and why high values give odd answers.</td><td>Notes for most settings and names a best and worst setting.</td><td>Few notes; best and worst settings without a reason.</td><td>Table mostly blank.</td></tr>
+<tr><td><strong>Discussion</strong></td><td>Gives a clear example of when to use a chatbot and when to check it, and builds on a classmate's answer.</td><td>Gives one reasonable example of each.</td><td>Gives one example when prompted.</td><td>Does not take part.</td></tr>
+</tbody>
+</table>
+
+<details class="teacher-key"><summary>Worksheet answer key (for teachers)</summary>
+<table><thead><tr><th>Part</th><th>Expected answer</th></tr></thead><tbody>
+<tr><td>Activity 2</td><td>Most variation: temperature 3.9 (often nonsense). Most uniform: temperature 0.5.</td></tr>
+<tr><td>Temperature, slider for "rich get richer"</td><td>Move it to the left (toward 0). A lower temperature makes the tallest bar (Happy) taller and the shorter bars shorter.</td></tr>
+<tr><td>Temperature, slider for "more equal"</td><td>Move it to the right (toward 4). A higher temperature makes the bars closer to the same height.</td></tr>
+<tr><td>Temperature, "rich get richer"</td><td>C. Run is still on top and grows to 80; the other bars shrink; the order of the words is the same.</td></tr>
+<tr><td>Temperature, "more equal"</td><td>A. The bars move toward the same height and Run is still first. B is only a little sharper than the original graph.</td></tr>
+<tr><td>Top-p table</td><td>#3 my: 80% + 8% = 88%, Keep. #4 one: 88% + 5% = 93%, Keep (it reaches 90%, so the gate closes after it). #5 this: 93% + 5% = 98%, Cut.</td></tr>
+<tr><td>Top-p reduced</td><td>Fewer words remain: the running total reaches the lower limit sooner.</td></tr>
+<tr><td>Top-p raised</td><td>More words will appear: the gate stays open longer.</td></tr>
+<tr><td>Activity 3</td><td>Top-p 0.5: sentences are more alike (fewer words on the spinner). Top-p 1: more variety.</td></tr>
+<tr><td>Chat activity</td><td>Temperature 0 and top-p 0: the same answer every time (always the most likely word). Temperature 2.0 and top-p 1.0: the answers vary a lot and may not make sense.</td></tr>
+</tbody></table>
+</details>
+
+    </section>
+  </main>
+
+  <script src="js/materials.js"></script>
+</body>
+</html>

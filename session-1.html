@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Session 1: Foundational Probability Activities - LLM Probability Curriculum</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+<body class="s1">
+  <div class="mat-bar">
+    <a class="btn btn-back" href="index.html">&#9776; All Sessions</a>
+    <div class="tabs" role="tablist" aria-label="Session materials">
+      <button type="button" role="tab" data-sec="plan" aria-selected="false">Lesson Plan</button>
+      <button type="button" role="tab" data-sec="pre" aria-selected="false">Pre-Assessment</button>
+      <button type="button" role="tab" data-sec="worksheet" aria-selected="false">Student Worksheet</button>
+      <button type="button" role="tab" data-sec="post" aria-selected="false">Post-Assessment</button>
+      <button type="button" role="tab" data-sec="rubric" aria-selected="false">Rubric</button>
+      <a class="slides-link" href="slides/session-1-slides.pdf" target="_blank" rel="noopener">Slides (PDF) &#8599;</a>
+    </div>
+    <a class="btn btn-go" href="session-2.html">Session 2 &#8594;</a>
+  </div>
+
+  <main class="sheet">
+    <div class="sheet-head">
+      <div>
+        <span class="kicker">Session 1</span>
+        <h1>Foundational Probability Activities</h1>
+        <p class="sub" id="sec-title">Lesson Plan</p>
+      </div>
+      <button type="button" class="btn btn-print" onclick="window.print()">&#128424;&#65039; Print this page</button>
+    </div>
+
+    <section class="section" id="sec-plan" data-title="Lesson Plan">
+<h2>Lesson overview</h2>
+<table class="lesson-ov">
+<tbody>
+<tr><td><strong>Lesson Title</strong></td><td>Session 1 – Foundational Probability: Fair Coins and Spinners</td></tr>
+<tr><td><strong>Grade</strong></td><td>7th grade and up</td></tr>
+<tr><td><strong>Subject</strong></td><td>Probability (preparation for how LLMs generate text)</td></tr>
+<tr><td><strong>Duration</strong></td><td>60–90 minutes, including a 5-minute Pre-Assessment and a 5-minute Post-Assessment. The times below are ranges: with 90 minutes, give the extra time to the two activities and the reflection.</td></tr>
+<tr><td><strong>Depth of Knowledge</strong></td><td>2 (Skills and Concepts), on Webb's Depth of Knowledge scale from 1 (recall) to 4 (extended thinking). <a href="https://www.edutopia.org/blog/webbs-depth-knowledge-increase-rigor-gerald-aungst" target="_blank" rel="noopener">What the levels mean</a></td></tr>
+</tbody>
+</table>
+
+<h3>Objective(s)</h3>
+<ul>
+<li>Describe probability as a number from 0 to 1 (0% to 100%) and place events on a scale from impossible to certain.</li>
+<li>Find the probability of each outcome for a fair coin, a symmetric (fair) spinner and an asymmetric (unfair) spinner.</li>
+<li>Run a coin experiment and a spinner experiment and compare the results with what was expected.</li>
+<li>Explain sampling error, and why a larger sample usually gives a result closer to the expected value.</li>
+</ul>
+
+<h3>Success criteria</h3>
+<p>By the end of the session, students can:</p>
+<ul>
+<li>Write P(heads) = 1/2 = 50% and explain why heads and tails are equally likely.</li>
+<li>Find the percentage of heads after 10 flips and after 30 flips, and say which is closer to 50%.</li>
+<li>Pick out the asymmetric spinner and explain that a bigger section means a higher probability.</li>
+<li>Predict how many times each color should come up in 24 spins (fair spinner: 6 each; unfair spinner: orange about 12, blue about 6, yellow and green about 3 each).</li>
+</ul>
+
+<h3>Math Standards Connections – Common Core Grade 7</h3>
+<table class="std">
+<thead><tr><th>Standard</th><th>Student activity</th><th>Evidence of learning</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://www.thecorestandards.org/Math/Content/7/SP/" target="_blank" rel="noopener"><strong>7.SP.C.5</strong></a> Probability of a chance event is a number between 0 and 1 that expresses how likely it is.</td>
+<td>Students place everyday events and marble-bag examples on the impossible–certain scale.</td>
+<td>Discussion on slides 3–4; Pre- and Post-Assessment question 1.</td>
+<td>Addressed.</td>
+</tr>
+<tr>
+<td><a href="https://www.thecorestandards.org/Math/Content/7/SP/" target="_blank" rel="noopener"><strong>7.SP.C.6</strong></a> Approximate a probability from data on a chance process and its long-run relative frequency; predict the approximate relative frequency from the probability.</td>
+<td>Students flip a coin 10 and then 30 times, compute the percentage of heads, and compare it with 50%. They predict and record 24 spins.</td>
+<td>Activity 1 Parts 2–4; Activity 2 Parts 2 and 4; Pre-Assessment questions 2 and 5; Post-Assessment questions 2–3.</td>
+<td>Addressed.</td>
+</tr>
+<tr>
+<td><a href="https://www.thecorestandards.org/Math/Content/7/SP/" target="_blank" rel="noopener"><strong>7.SP.C.7</strong></a> Develop a probability model (uniform or not) and compare it with observed frequencies.</td>
+<td>Students use the fair spinner (a uniform model) and the unfair spinner (a non-uniform model) and compare their counts with the model.</td>
+<td>Activity 2 Parts 1, 4 and 5; Post-Assessment questions 4–5.</td>
+<td>Addressed for given spinners. Students do not build their own model until Session 2.</td>
+</tr>
+</tbody>
+</table>
+<p>Session 1 is the math foundation for the unit. The computer science and AI connections start in Session 2, where each next-word choice becomes a spin of a non-uniform spinner.</p>
+
+<h3>Texas TEKS Connections – Grade 7 Mathematics (19 TAC §111.27)</h3>
+<table class="std">
+<thead><tr><th>Standard</th><th>Student activity</th><th>Evidence of learning</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(A)</strong></a> Represent sample spaces for simple and compound events using lists and tree diagrams.</td>
+<td>Students list the sample space of a coin {heads, tails} and of the spinner {blue, green, yellow, orange}.</td>
+<td>Discussion on slides 5 and 7.</td>
+<td>Addressed with lists for simple events. Tree diagrams and compound events are not covered.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(B)</strong></a> Select and use different simulations to represent simple and compound events with and without technology.</td>
+<td>Students flip a real coin and spin paper spinners, or use the online spinner activity.</td>
+<td>Activity 1 Parts 2–3; Activity 2 Part 3.</td>
+<td>Addressed for simple events.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(D)</strong></a> Make predictions and determine solutions using theoretical probability for simple and compound events.</td>
+<td>Before the experiments, students predict the number of heads in 10 flips and how often each color comes up in 24 spins.</td>
+<td>Activity 1 Part 1; Activity 2 Part 2; Pre-Assessment questions 2 and 5; Post-Assessment question 2.</td>
+<td>Addressed for simple events.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(H)</strong></a> Solve problems using qualitative and quantitative predictions and comparisons from simple experiments.</td>
+<td>Students compare their predictions with their results and decide whether 10 or 30 flips gave a result closer to 50%.</td>
+<td>Activity 1 Part 4; Activity 2 Part 5; Post-Assessment question 3.</td>
+<td>Addressed.</td>
+</tr>
+<tr>
+<td><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener"><strong>7.6(I)</strong></a> Determine experimental and theoretical probabilities related to simple and compound events using data and sample spaces.</td>
+<td>Students compute the percentage of heads after 10 and 30 flips and count each color out of 24 spins, then compare these with 50% and 25%.</td>
+<td>Activity 1 Parts 2–3; Activity 2 Part 4; Post-Assessment questions 4–5.</td>
+<td>Addressed for simple events.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Materials</h3>
+<ul>
+<li>Session 1 slides, 11 slides: <a href="slides/session-1-slides.pdf" target="_blank" rel="noopener">PDF</a></li>
+<li>One coin per student or pair</li>
+<li>Paper spinners A (fair) and B (unfair), or the <a href="https://session1-spinners-activity.web.app/" target="_blank" rel="noopener">virtual spinner activity</a>. The virtual activity has three parts: Observe and Predict, The Experiment (24 spins on each spinner), and Compare and Reflect, with an option to add 6 more spins.</li>
+<li>Spinner Tracker software for recording spins: <a href="https://tinyurl.com/spinner2026" target="_blank" rel="noopener">tinyurl.com/spinner2026</a></li>
+<li>Student Worksheet (Activity 1 and Activity 2), Pre-Assessment and Post-Assessment: open their tabs and print them separately.</li>
+</ul>
+
+<h3>Vocabulary terms and definitions</h3>
+<ul>
+<li><strong>Probability:</strong> How likely something is to happen, from 0 (impossible) to 1 (certain), or 0% to 100%. Also called chance or likelihood.</li>
+<li><strong>Sample space:</strong> The list of all possible outcomes. Coin: {heads, tails}. Spinner: {blue, green, yellow, orange}.</li>
+<li><strong>Equally likely:</strong> Every outcome has the same probability.</li>
+<li><strong>Symmetric (fair) spinner:</strong> A spinner whose sections are all the same size, so every color is equally likely.</li>
+<li><strong>Asymmetric (unfair) spinner:</strong> A spinner whose sections have different sizes. A bigger section has a higher probability.</li>
+<li><strong>Expected result:</strong> What the probability predicts, for example about 5 heads in 10 flips. The real result is often a little different.</li>
+<li><strong>Sample size:</strong> How many times we flip or spin.</li>
+<li><strong>Sampling error:</strong> The gap between a sample result and the expected result. It usually gets smaller as the sample size grows.</li>
+</ul>
+
+<h3>Teacher notes</h3>
+<ul>
+<li><strong>Unfair spinner B:</strong> Orange 50%, Blue 25%, Yellow 13%, Green 12%. In 24 spins we expect about 12 orange, 6 blue, and about 3 yellow and 3 green. Yellow and green are so close that students may get either one as the least common color.</li>
+<li><strong>"Expected" is not a promise.</strong> Ten flips often do not give 5 heads. That is the point of the activity: small samples move around a lot.</li>
+<li><strong>30 flips is usually closer to 50%, not always.</strong> If a student's 30-flip result is further from 50% than their 10-flip result, use it to show that a larger sample makes a close result more likely, not certain. Pooling the whole class's flips on the board makes the pattern clear.</li>
+<li><strong>Why spinners?</strong> In Sessions 2 and 3 a chatbot's next word is a spin of a very unfair spinner. Keep the language "bigger section, more likely" because students will use it again.</li>
+</ul>
+
+<h3>Assessment timing</h3>
+<p>Give the <strong>Pre-Assessment</strong> (7 questions, about 5 minutes) at slide 2, before any teaching. The <strong>Post-Assessment</strong> (5 questions) takes the last 5 minutes at slide 11. Both use new spinners and new students, not the coins and spinners from class. The last two Pre-Assessment questions ask about chatbots, which come up in Sessions 2 and 3. Use the answer keys to see which ideas to review at the start of Session 2 (slides 3–6 of the Session 2 deck are a recap).</p>
+
+<h2>During the Learning</h2>
+<table class="flow">
+<thead><tr><th>Time</th><th>Slides</th><th>Teacher guidance</th><th>Student activity</th><th>Check for understanding</th></tr></thead>
+<tbody>
+<tr><td>1–2 min</td><td>1</td><td><p>Introduce the unit: over three sessions we will find out how chatbots use probability to choose words. Today is about probability itself.</p></td><td><p>Listen.</p></td><td><p>—</p></td></tr>
+<tr><td>5 min</td><td>2</td><td><p>Hand out the Pre-Assessment. Tell students it is fine to guess.</p></td><td><p>Answer the 7 questions alone.</p></td><td><p>—</p></td></tr>
+<tr><td>4–6 min</td><td>3</td><td><p>Probability is a number from 0 to 1 (0% to 100%). Show the scale from impossible to certain.</p></td><td><p>Place two events of their own on the scale.</p></td><td><p><strong>Ask:</strong> Where does "the sun rises tomorrow" go? "It snows in San Antonio in July"?</p><p><strong>Expect:</strong> certain (1); impossible or very close to 0.</p></td></tr>
+<tr><td>3–5 min</td><td>4</td><td><p>Marble bags: equally likely (3 of 6), unlikely (1 of 6), impossible (0 of 6), certain (6 of 6).</p></td><td><p>Say each probability as a fraction and a percentage.</p></td><td><p><strong>Ask:</strong> What is P(green) with 1 green marble out of 6?</p><p><strong>Expect:</strong> 1/6, about 17%.</p></td></tr>
+<tr><td>2–3 min</td><td>5</td><td><p>A fair coin: P(heads) = P(tails) = 1/2 = 50%.</p></td><td><p>Predict heads in 10 flips (Activity 1 Part 1).</p></td><td><p><strong>Watch for:</strong> "I'll get exactly 5" stated as a certainty.</p></td></tr>
+<tr><td>15–25 min</td><td>6</td><td><p>Activity 1: Coin Flip Experiment. Students flip 10 times, then 20 more times, using tally marks.</p></td><td><p>Complete Activity 1 Parts 2–4.</p></td><td><p><strong>Ask:</strong> Did anyone get exactly 5 heads out of 10? Why did most people not?</p><p><strong>Expect:</strong> chance; 10 flips is a small sample.</p></td></tr>
+<tr><td>3–5 min</td><td>7</td><td><p>Symmetric and asymmetric spinners. A bigger section means a higher probability. A coin, a two-section spinner and a die are all ways to model chance.</p></td><td><p>Activity 2 Part 1: pick the asymmetric spinner and explain.</p></td><td><p><strong>Ask:</strong> On spinner B, which color is most likely? Why?</p><p><strong>Expect:</strong> orange; it covers half the circle.</p></td></tr>
+<tr><td>15–25 min</td><td>8</td><td><p>Activity 2: Uniform vs. Non-Uniform Spinner. Students predict, spin 24 times and record each spin in the Spinner Tracker. Slide 8 links to the paper worksheet and to the online version. In the virtual version, students who finish early can add 6 more spins and watch the percentages change.</p></td><td><p>Complete Activity 2 Parts 2–5.</p></td><td><p><strong>Ask:</strong> How many orange did you expect in 24 spins on spinner B?</p><p><strong>Expect:</strong> about 12, because orange is 50%.</p></td></tr>
+<tr><td>4–6 min</td><td>9</td><td><p>Reflection: compare 10 and 30 flips, and the spinner counts with the predictions.</p></td><td><p>Share results with a partner.</p></td><td><p><strong>Ask:</strong> What happened as we flipped more?</p><p><strong>Expect:</strong> the percentage usually got closer to 50%.</p></td></tr>
+<tr><td>3 min</td><td>10</td><td><p>Main takeaway: small samples, large sampling error; large samples, small sampling error.</p></td><td><p>Restate the takeaway in their own words.</p></td><td><p>—</p></td></tr>
+<tr><td>5 min</td><td>11</td><td><p>Hand out the Post-Assessment.</p></td><td><p>Answer the 5 questions alone.</p></td><td><p>Use the answer key to plan the Session 2 recap.</p></td></tr>
+</tbody>
+</table>
+
+<h2>Summary / Reflection</h2>
+<ul>
+<li>Which result was closer to 50%, 10 flips or 30 flips? Why? (Activity 1 Part 4)</li>
+<li>How can you tell from a picture that a spinner is unfair? (Activity 2 Part 1)</li>
+<li>Did your spinner counts match your predictions exactly? What did you notice? (Activity 2 Part 5)</li>
+</ul>
+
+<h2>Assessment</h2>
+<ul>
+<li><strong>Pre-Assessment:</strong> 7 questions: the probability of one slice, expected counts, comparing unequal sections, what can happen in only 3 spins, and two questions about chatbots.</li><li><strong>Post-Assessment:</strong> 5 multiple-choice questions on the same spinner ideas with new spinners and new students, plus one on what happens to the percentages over many more spins.</li>
+<li><strong>Activity 1</strong> shows whether students can compute an experimental percentage and connect sample size to sampling error.</li>
+<li><strong>Activity 2</strong> shows whether they can read a probability model from a spinner and compare observed counts with expected counts.</li>
+<li>Grade the worksheet and discussion with the Rubric tab.</li>
+</ul>
+
+<h2>Differentiation</h2>
+<ul>
+<li>Pair students: one flips or spins, the other records, then switch.</li>
+<li>For students who need support, work out the expected counts for 24 spins of the fair spinner together (24 ÷ 4 = 6) before they try spinner B.</li>
+<li>Students who finish early can find the expected count for every color on spinner B and explain why yellow and green are hard to tell apart in 24 spins.</li>
+</ul>
+
+<h2>Extension Activities</h2>
+<ul>
+<li>Pool the class's coin flips on the board and compute the class percentage of heads. Compare it with individual results.</li>
+<li>Design a spinner with three colors where one color is three times as likely as each of the others. What percentage is each section?</li>
+</ul>
+
+<h3>Teacher references</h3>
+<ul>
+<li><a href="https://www.thecorestandards.org/Math/Content/7/SP/" target="_blank" rel="noopener">Common Core Grade 7 Statistics and Probability</a></li>
+<li><a href="https://ai4k12.org/" target="_blank" rel="noopener">AI4K12</a></li>
+<li><a href="https://tea.texas.gov/about-tea/laws-and-rules/texas-administrative-code/19-tac-chapter-111" target="_blank" rel="noopener">Texas Essential Knowledge and Skills for Mathematics (19 TAC Chapter 111), Texas Education Agency</a></li>
+</ul>
+
+    </section>
+    <section class="section" id="sec-pre" data-title="Pre-Assessment (before the session)">
+<p class="q-name">Name: ______________________ &nbsp; Date: ____________</p>
+<p class="q-intro">Answer these 7 questions before Session 1. For questions 1 to 5 and 7, circle <strong>one</strong> letter. Question 6 asks you to write. It is fine to guess.</p>
+<ol class="quiz">
+<li class="q">
+<p class="q-stem">The below spinner is divided into 4 equal slices. What are the chances of landing on the yellow (D) slice?</p>
+<div class="q-pic"><img class="narrow" src="images/session1/q1-spinner-quarters.png" alt="Spinner with four equal slices: A 1/4, B 1/4, C 1/4, D 1/4" style="max-width:200px" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>50 %</li><li><span class="q-letter">B</span>25 %</li><li><span class="q-letter">C</span>100 %</li><li><span class="q-letter">D</span>4 %</li></ul></li>
+
+<li class="q">
+<p class="q-stem">Imagine you spin the arrow 100 times on the spinner below. What will likely happen?</p>
+<div class="q-pic"><img class="narrow" src="images/session1/pre-q2-spinner.png" alt="Spinner with four equal slices A, B, C and D" style="max-width:200px" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>Each color will be picked <strong>exactly 25 times</strong>, so the total is 100</span></li><li><span class="q-letter">B</span><span>Each color will be picked <strong>about 25 times</strong>, maybe a little more, maybe a little less</span></li><li><span class="q-letter">C</span><span>No color will be picked <strong>more than 25 times</strong>, so the total will not exceed 100</span></li><li><span class="q-letter">D</span><span>It is random, so, it is <strong>not possible to make a guess</strong></span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">Four students want to bet that the arrow will land on the color Blue and they argue that:</p>
+<div class="q-pic"><img style="max-width:min(100%,780px)" src="images/session1/pre-q3-friends.png" alt="Spinner: orange A is the larger section, blue B is smaller. Sam: It is a fair bet! There are only 2 colors, so we have a 50% chance of winning. Alex: No way. Blue is smaller than orange, so we have less than 50% chance. Emma: You are both wrong. It is random and nobody can know what the chances are. Casey: Blue can never win. Orange is bigger, so the arrow will always land on orange." /></div>
+<p class="q-part">Who do you agree with?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>I agree with Sam</li><li><span class="q-letter">B</span>I agree with Alex</li><li><span class="q-letter">C</span>I agree with Emma</li><li><span class="q-letter">D</span>I agree with Casey</li></ul></li>
+
+<li class="q">
+<p class="q-stem">The teacher asks the class to spin the arrow on the below spinner 3 times. Four students guess what will happen.</p>
+<div class="q-pic"><img style="max-width:min(100%,780px)" src="images/session1/pre-q4-classroom.png" alt="Spinner: A 12%, B 8%, C pink 5%, D 10%, E orange 65%. Mia: Orange is the biggest slice, so the arrow will definitely land on orange all 3 times. Leo: Pink is the smallest slice, so it is impossible for it to land on pink. Ava: It is a spinner, so it is totally random. Nobody can have any idea what will happen. Jordan: Orange will probably win the most. Since we are only spinning 3 times it is possible to get all blue and green." /></div>
+<p class="q-part">Who do you agree with?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>I agree with Mia</li><li><span class="q-letter">B</span>I agree with Leo</li><li><span class="q-letter">C</span>I agree with Ava</li><li><span class="q-letter">D</span>I agree with Jordan</li></ul></li>
+
+<li class="q">
+<p class="q-stem">If you spin the below spinner 20 times, how many times should we expect to land on blue (D)?</p>
+<div class="q-pic"><img class="narrow" src="images/session1/pre-q5-spinner.png" alt="Spinner: A 15%, B 5%, C 35%, D blue 25%, E 20%" style="max-width:220px" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span><strong>Exactly 5</strong>&nbsp;times</li><li><span class="q-letter">B</span><strong>About 5</strong>&nbsp;times</li><li><span class="q-letter">C</span><strong>Exactly 10</strong>&nbsp;times</li><li><span class="q-letter">D</span><strong>About 10</strong>&nbsp;times</li></ul></li>
+
+<li class="q">
+<p class="q-stem">Have you ever used a chatbot? (e.g.: ChatGPT, Gemini, or Copilot, etc.) Which ones have you used?</p>
+<div class="write"></div></li>
+
+<li class="q">
+<p class="q-stem">How do you think a chatbot generates responses?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>It generates one word at a time, considering previous words to decide the next.</li><li><span class="q-letter">B</span>It picks a word from a list of the 100 most common words, and then moves on to the next.</li><li><span class="q-letter">C</span>It memorizes and repeats entire sentences it learned before.</li><li><span class="q-letter">D</span>I am not sure</li></ul></li>
+</ol>
+<details class="teacher-key"><summary>Answer key (for teachers)</summary>
+<table><thead><tr><th>Q</th><th>Answer</th><th>Checks</th><th>What a wrong answer shows</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>B</strong> (25 %)</td><td>Probability of one of four equal slices</td><td>Thinks two colors means 50%, or reads "4 slices" as 4%</td></tr>
+<tr><td>2</td><td><strong>B</strong> (about 25 times)</td><td>Expected count is an estimate, not an exact result</td><td>Treats the expected count as exact or as a limit, or thinks chance gives no information</td></tr>
+<tr><td>3</td><td><strong>B</strong> (Alex)</td><td>A smaller section has less than a 50% chance</td><td>Counts colors instead of comparing sizes (Sam), thinks chance cannot be known (Emma), or treats "less likely" as impossible (Casey)</td></tr>
+<tr><td>4</td><td><strong>D</strong> (Jordan)</td><td>Likely is not certain; with only 3 spins, unlikely results can happen</td><td>Treats the biggest slice as certain (Mia), a small slice as impossible (Leo), or randomness as unpredictable (Ava)</td></tr>
+<tr><td>5</td><td><strong>B</strong> (about 5 times)</td><td>Expected count: 25% of 20 is 5, and the real count varies</td><td>Treats the expected count as exact, or uses the wrong percentage</td></tr>
+<tr><td>6</td><td>Open</td><td>Students' experience with chatbots</td><td>Not scored</td></tr>
+<tr><td>7</td><td><strong>A</strong></td><td>A chatbot generates one word at a time using the words before it (taught in Session 2)</td><td>Thinks a chatbot copies stored sentences or uses a fixed word list</td></tr>
+</tbody></table>
+<p>Score questions 1–5 and 7, 1 point each. Questions 1, 2, 3 and 4 match Post-Assessment questions 1, 2, 4 and 5. Questions 6 and 7 ask about chatbots, which come up in Sessions 2 and 3.</p>
+</details>
+
+    </section>
+    <section class="section" id="sec-worksheet" data-title="Student Worksheet">
+<p class="ws-intro">This tab has two separate worksheets. Use "Print this worksheet" to print one of them, or "Print this page" to print all of them, each starting on a new page.</p>
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Worksheet 1: Coin Flip Experiment</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://docs.google.com/document/d/13UydOGzXzr3U7YJ3i_rnnxxzQK7OE4-n/view" target="_blank" rel="noopener">Google Doc &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<h2>Activity 1 – Coin Flip Experiment: Exploring Probability</h2>
+<h3>Part 1: Prediction</h3>
+<p>Before you flip the coin, make a prediction.</p>
+<p>How many Heads do you think you will get out of 10 flips? Heads: ________</p>
+<p>Why do you think that?</p>
+<div class="write"></div>
+
+<h3>Part 2: First Experiment (10 Flips)</h3>
+<p>Use tally marks (||||) to record each flip. Do not write numbers yet.</p>
+<table class="fill"><tbody><tr><td><strong>Heads</strong></td><td></td></tr><tr><td><strong>Tails</strong></td><td></td></tr></tbody></table>
+<p>Total after 10 flips: Heads: ________ &nbsp; Tails: ________</p>
+<p>Can we get the same number of heads and tails with 10 flips?</p>
+<div class="write"></div>
+<p>Percentage of Heads (10 flips): [Number of Heads] ÷ 10 = ________ &nbsp; Percentage: ________ %</p>
+
+<h3>Part 3: Second Experiment (Add 20 More Flips)</h3>
+<p>Continue using tally marks. Do not erase your first tallies.</p>
+<table class="fill"><tbody><tr><td><strong>Heads</strong></td><td></td></tr><tr><td><strong>Tails</strong></td><td></td></tr></tbody></table>
+<p>Total after 30 flips: Heads: ________ &nbsp; Tails: ________</p>
+<p>Percentage of Heads (30 flips): [Number of Heads] ÷ 30 = ________ &nbsp; Percentage: ________ %</p>
+
+<h3>Part 4: Reflection</h3>
+<p>Which result is closer to 50%? &nbsp; __ 10 flips &nbsp; __ 30 flips</p>
+<p>What changed when you flipped the coin more times?</p>
+<div class="write"></div><div class="write"></div>
+</div>
+
+<div class="ws-part">
+<div class="ws-head"><p class="ws-num">Worksheet 2: Fair vs. Unfair Spinner</p><div class="ws-actions"><a class="btn btn-open btn-small" href="https://docs.google.com/document/d/1Vv_38JZG7fK2vZJdwYb6UlbYscz5t3-H/view" target="_blank" rel="noopener">Google Doc &#8599;</a><a class="btn btn-open btn-small" href="https://session1-spinners-activity.web.app/" target="_blank" rel="noopener">Online version &#8599;</a><button type="button" class="btn btn-open btn-small ws-print" onclick="printPart(this)">&#128424;&#65039; Print this worksheet</button></div></div>
+<p class="q-name">Student ID: ______________</p>
+<h2>Activity 2 – Fair vs. Unfair (Asymmetric) Spinner</h2>
+<p>Online version: <a href="https://session1-spinners-activity.web.app/" target="_blank" rel="noopener">Fair vs. Unfair Spinners</a></p>
+<h3>Part 1: Observe</h3>
+<p>Look carefully at the two spinners shown to you.</p>
+<div class="ws-pics">
+<figure><img src="images/worksheets/s1-spinner-a-fair.png" alt="Spinner A: four equal sections, Yellow 25%, Blue 25%, Green 25%, Orange 25%" />A</figure>
+<figure><img src="images/worksheets/s1-spinner-b-unfair.png" alt="Spinner B: Orange 50%, Blue 25%, Yellow 13%, Green 12%" />B</figure>
+</div>
+<p>Which spinner is asymmetric (unfair)? ________</p>
+<p>Explain your reasoning (1 sentence):</p>
+<div class="write"></div>
+
+<h3>Part 2: Prediction (Before You Spin)</h3>
+<p><strong>Fair spinner prediction:</strong> If you spin the fair spinner 24 times, about how many times do you expect each color to come up?</p>
+<div class="write"></div>
+<p><strong>Unfair spinner prediction:</strong></p>
+<p>Which color do you expect to come up the most? ____________________</p>
+<p>Which color do you expect to come up the least? ____________________</p>
+
+<h3>Part 3: Experiment (24 Spins)</h3>
+<p>Spin your assigned spinner 24 times. Use the Spinner Tracker Software to record each result: <a href="https://tinyurl.com/spinner2026" target="_blank" rel="noopener">https://tinyurl.com/spinner2026</a></p>
+
+<h3>Part 4: Results</h3>
+<table class="fill">
+<thead><tr><th>Color</th><th>Fair Spinner: Number of Spins (out of 24)</th><th>Unfair Spinner: Number of Spins (out of 24)</th></tr></thead>
+<tbody><tr><td>Orange</td><td></td><td></td></tr><tr><td>Blue</td><td></td><td></td></tr><tr><td>Green</td><td></td><td></td></tr><tr><td>Yellow</td><td></td><td></td></tr></tbody>
+</table>
+
+<h3>Part 5: Compare &amp; Reflect</h3>
+<p>Compare your results with your predictions.</p>
+<p>Did your results match your prediction? &nbsp; __ Yes &nbsp; __ No</p>
+<p>What did you notice about how often different colors appeared?</p>
+<div class="write"></div><div class="write"></div>
+</div>
+
+    </section>
+    <section class="section" id="sec-post" data-title="Post-Assessment (after the session)">
+<p class="q-name">Name: ______________________ &nbsp; Date: ____________</p>
+<p class="q-intro">Answer these 5 questions after Session 1. Circle <strong>one</strong> letter for each question.</p>
+<ol class="quiz">
+<li class="q">
+<p class="q-stem">The below spinner is divided into 4 equal slices. What are the chances of landing on the yellow (D) slice?</p>
+<div class="q-pic"><img class="narrow" src="images/session1/q1-spinner-quarters.png" alt="Spinner with four equal slices: A 1/4, B 1/4, C 1/4, D 1/4" style="max-width:200px" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span>50 %</li><li><span class="q-letter">B</span>25 %</li><li><span class="q-letter">C</span>100 %</li><li><span class="q-letter">D</span>4 %</li></ul></li>
+
+<li class="q">
+<p class="q-stem">Imagine you spin the arrow 100 times on the spinner below. What will likely happen?</p>
+<div class="q-pic"><img class="narrow" src="images/session1/post-q2-spinner.png" alt="Spinner with five equal slices A, B, C, D and E" style="max-width:220px" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>Each color will be picked <strong>exactly 20 times</strong>, so the total is 100</span></li><li><span class="q-letter">B</span><span>Each color will be picked <strong>about 20 times</strong>, maybe a little more, maybe a little less</span></li><li><span class="q-letter">C</span><span>No color will be picked <strong>more than 20 times,</strong> so the total will not exceed 100</span></li><li><span class="q-letter">D</span><span>It is random, so, it is <strong>not possible to make a guess</strong></span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">We have a fair Spinner with three possible outcomes. If you spin it 9 times and get these results: blue (A) 1 time, red (B) 2 times, and yellow (C) 6 times. If you continue to spin it many, and many more times, how would you expect the overall result (percentages of each color) to change?</p>
+<div class="q-pic"><img class="narrow" src="images/session1/post-q3-spinner.png" alt="Spinner with three equal slices: blue A, red B, yellow C" style="max-width:220px" /></div>
+<ul class="q-opts"><li><span class="q-letter">A</span><span>Red (B) and blue (A) will now come up <strong>more often than yellow (C)</strong> to even things out</span></li><li><span class="q-letter">B</span><span>The results <strong>will stay about the same (mostly yellow (C))</strong>, because that is the pattern so far.</span></li><li><span class="q-letter">C</span><span>It is impossible to predict anything because spinning is <strong>completely random</strong></span></li><li><span class="q-letter">D</span><span><strong>The percentages for all three colors will slowly get closer to being equal.</strong></span></li></ul></li>
+
+<li class="q">
+<p class="q-stem">Four friends want to bet that the arrow will land on the color red (A) and they argue that:</p>
+<div class="q-pic"><img style="max-width:min(100%,780px)" src="images/session1/post-q4-friends.png" alt="Spinner: red A about half, green B slightly smaller, yellow C small. Wei: Red is the biggest, so the arrow will definitely land on red. It won't land on the others. DeShawn: Red and green have about the same high chance of winning. Yellow is possible, but much less likely. Grace: There are 3 colors, so each color has the same chance of winning. Sofia: It is random. We can't make any prediction." /></div>
+<p class="q-part">Who do you agree with?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>I agree with Wei</li><li><span class="q-letter">B</span>I agree with DeShawn</li><li><span class="q-letter">C</span>I agree with Grace</li><li><span class="q-letter">D</span>I agree with Sofia</li></ul></li>
+
+<li class="q">
+<p class="q-stem">The teacher asks the class to spin the arrow on the below spinner 3 times. Four students guess what will happen.</p>
+<div class="q-pic"><img style="max-width:min(100%,780px)" src="images/session1/post-q5-classroom.png" alt="Spinner: A 12%, B 8%, C blue 5%, D 10%, E red 65%. Riley: Red is the biggest slice, so the arrow will definitely land on red all 3 times. Ethan: Blue is the smallest slice, so it is impossible for it to land on blue. Chloe: Red will probably win the most. Since we are only spinning 3 times it is possible to get all blue and green. Tyler: It is a spinner, so it is totally random. Nobody can have any idea what will happen." /></div>
+<p class="q-part">Who do you agree with?</p>
+<ul class="q-opts"><li><span class="q-letter">A</span>I agree with Riley</li><li><span class="q-letter">B</span>I agree with Ethan</li><li><span class="q-letter">C</span>I agree with Chloe</li><li><span class="q-letter">D</span>I agree with Tyler</li></ul></li>
+</ol>
+<details class="teacher-key"><summary>Answer key (for teachers)</summary>
+<table><thead><tr><th>Q</th><th>Answer</th><th>Checks</th><th>What a wrong answer shows</th></tr></thead><tbody>
+<tr><td>1</td><td><strong>B</strong> (25 %)</td><td>Probability of one of four equal slices</td><td>Reads "4 slices" as 4%, or ignores the number of slices</td></tr>
+<tr><td>2</td><td><strong>B</strong> (about 20 times)</td><td>Expected count is an estimate, not an exact result</td><td>Treats the expected count as exact or as a limit, or thinks chance gives no information</td></tr>
+<tr><td>3</td><td><strong>D</strong></td><td>With many more spins, the percentages move toward the true probabilities (1/3 each)</td><td>Expects the spinner to "even things out" (A), expects the early pattern to continue (B), or thinks randomness means no pattern (C)</td></tr>
+<tr><td>4</td><td><strong>B</strong> (DeShawn)</td><td>Bigger sections are more likely; a small section is possible but less likely</td><td>Treats the biggest section as certain (Wei), counts colors instead of sizes (Grace), or thinks chance gives no information (Sofia)</td></tr>
+<tr><td>5</td><td><strong>C</strong> (Chloe)</td><td>Likely is not certain; with only 3 spins, unlikely results can happen</td><td>Treats the biggest slice as certain (Riley), a small slice as impossible (Ethan), or randomness as unpredictable (Tyler)</td></tr>
+</tbody></table>
+<p>1 point per question, 5 in all. Questions 1, 2, 4 and 5 match Pre-Assessment questions 1, 2, 3 and 4 with new spinners and new students. Question 3 checks what happens with a larger sample.</p>
+</details>
+
+    </section>
+    <section class="section" id="sec-rubric" data-title="Rubric and Answer Key">
+<p>Score each row from 1 to 4; the total is out of 16.</p>
+<table>
+<thead><tr><th>Criterion</th><th>4 – Exceeds</th><th>3 – Meets</th><th>2 – Approaching</th><th>1 – Beginning</th></tr></thead>
+<tbody>
+<tr><td><strong>Activity 1 – Prediction and experiment</strong></td><td>Predicts about 5 heads and explains it with 1/2 or 50%; tallies and percentages for 10 and 30 flips are correct.</td><td>Makes a reasoned prediction; both percentages are correct.</td><td>Records tallies, but one percentage is missing or wrong.</td><td>Prediction or results missing; percentages not computed.</td></tr>
+<tr><td><strong>Activity 1 – Reflection</strong></td><td>Says which result was closer to 50% and explains that more flips usually bring the result closer, even if their own data did not.</td><td>Says which result was closer and connects it to the number of flips.</td><td>Names a result without a reason.</td><td>Reflection missing or unrelated to the data.</td></tr>
+<tr><td><strong>Activity 2 – Observe and predict</strong></td><td>Picks spinner B and explains it with section sizes; predicts 6 of each color for the fair spinner and names orange as most likely and green or yellow as least likely.</td><td>Picks spinner B with a reason and makes reasonable predictions.</td><td>Picks spinner B without a reason, or predictions ignore section sizes.</td><td>Wrong spinner and no reasoning.</td></tr>
+<tr><td><strong>Activity 2 – Results and reflection</strong></td><td>Records all 24 spins and compares the counts with the predictions, noting that the counts are close to but not exactly the expected values.</td><td>Records the results and says whether they matched the predictions, with one observation.</td><td>Records results with little or no comparison.</td><td>Results missing.</td></tr>
+</tbody>
+</table>
+
+<details class="teacher-key"><summary>Worksheet answer key (for teachers)</summary>
+<table><thead><tr><th>Part</th><th>Expected answer</th></tr></thead><tbody>
+<tr><td>Activity 1, Part 1</td><td>About 5 heads, because heads and tails are equally likely (1/2).</td></tr>
+<tr><td>Activity 1, Part 2</td><td>Yes, 5 and 5 is possible, but it often does not happen in only 10 flips. Percentage = heads ÷ 10 × 100.</td></tr>
+<tr><td>Activity 1, Part 3</td><td>Percentage = heads ÷ 30 × 100.</td></tr>
+<tr><td>Activity 1, Part 4</td><td>Usually 30 flips is closer to 50%: with more flips, the sampling error usually gets smaller. A student whose data went the other way can still answer correctly by saying "usually, not always".</td></tr>
+<tr><td>Activity 2, Part 1</td><td>B. Its sections are different sizes (orange is half the circle).</td></tr>
+<tr><td>Activity 2, Part 2</td><td>Fair spinner: about 6 of each color (24 ÷ 4). Unfair spinner: most likely orange (50%); least likely green (12%), with yellow (13%) almost the same.</td></tr>
+<tr><td>Activity 2, Part 4</td><td>Expected counts in 24 spins. Fair: 6, 6, 6, 6. Unfair: orange about 12, blue about 6, yellow about 3, green about 3.</td></tr>
+<tr><td>Activity 2, Part 5</td><td>Counts are close to the predictions but rarely exact; colors with bigger sections came up more often.</td></tr>
+</tbody></table>
+</details>
+
+    </section>
+  </main>
+
+  <script src="js/materials.js"></script>
+</body>
+</html>
